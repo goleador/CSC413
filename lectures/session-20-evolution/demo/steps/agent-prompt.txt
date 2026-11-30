@@ -1,0 +1,8 @@
+The test shufflePlaysEverySongBeforeRepeating in PlaylistTest.java fails.
+Make it pass by changing Playlist.java.
+
+When shuffle is on, every song must play once, in a random order, before any
+song plays again. Playlist will need to remember which songs have already
+played this round.
+
+Do not change PlaylistTest.java. Run ./run-tests.sh and show me the result.
