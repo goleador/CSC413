@@ -1,0 +1,86 @@
+#!/bin/sh
+# Puts the demo code in the state a slide shows, then runs the tests.
+#
+#   ./slide          list the demo slides
+#   ./slide 3        session 19's Playlist (slides 3-7), also the reset
+#   ./slide 10       the obvious fix
+#   ./slide 11       the obvious fix plus the new test: one test fails
+#   ./slide 16       copies the agent prompt to the clipboard
+#   ./slide diff     shows what the agent changed, compared with slide 10
+#   ./slide 17       the fixed Playlist (backup if the agent goes wrong)
+#
+# IntelliJ reloads the files on its own; press Run there too if you like.
+cd "$(dirname "$0")"
+S=steps
+
+banner() {
+  printf '\n\033[1;30;43m  SLIDE %s  \033[0m \033[1m%s\033[0m\n' "$1" "$2"
+}
+say() { printf '  %s\n' "$@"; }
+expect() { printf '\n  \033[1mExpect:\033[0m %s\n\n' "$1"; }
+
+case "$1" in
+  3|start|reset)
+    cp $S/03-start-Playlist.java.txt Playlist.java
+    cp $S/03-start-PlaylistTest.java.txt PlaylistTest.java
+    banner 3-7 "Session 19's Playlist, unchanged"
+    say "Playlist.java and PlaylistTest.java are back to the start."
+    say "Point at: the songs list, the current index, next() wrapping around."
+    expect "passed 12, failed 0"
+    ./run-tests.sh ;;
+  10)
+    cp $S/10-obvious-fix-Playlist.java.txt Playlist.java
+    cp $S/03-start-PlaylistTest.java.txt PlaylistTest.java
+    banner 10 "The obvious fix: pick a random song"
+    say "Changed Playlist.java. Point at the three changes:"
+    say "  1. import java.util.Random"
+    say "  2. the random field and shuffle(Random)"
+    say "  3. the if (random != null) in next()"
+    say "Tests are unchanged: none of them turns shuffle on."
+    expect "passed 12, failed 0   (the old tests can't see the bug)"
+    ./run-tests.sh ;;
+  11)
+    cp $S/10-obvious-fix-Playlist.java.txt Playlist.java
+    cp $S/11-new-test-PlaylistTest.java.txt PlaylistTest.java
+    banner 11 "Write the request as a test"
+    say "Changed PlaylistTest.java. The new test is at the bottom:"
+    say "  shufflePlaysEverySongBeforeRepeating"
+    expect "passed 12, failed 1   heard [Three, One, One] ==> expected: <3> but was: <2>"
+    ./run-tests.sh || true ;;
+  16)
+    cp $S/10-obvious-fix-Playlist.java.txt Playlist.java
+    cp $S/11-new-test-PlaylistTest.java.txt PlaylistTest.java
+    pbcopy < $S/16-agent-prompt.txt
+    banner 16 "Hand the change to an agent"
+    say "Code is at the slide 11 state (one test failing)."
+    say "The prompt is on the clipboard. Paste it into Claude Code:"
+    echo
+    sed 's/^/    | /' $S/16-agent-prompt.txt
+    expect "the agent runs ./run-tests.sh and gets passed 13, failed 0"
+    say "Then: ./slide diff   to read what it changed." ;;
+  diff)
+    banner 16 "What the agent changed (compared with slide 10)"
+    git diff --no-index --color $S/10-obvious-fix-Playlist.java.txt Playlist.java
+    say "Did it touch PlaylistTest.java?"
+    git diff --no-index --stat $S/11-new-test-PlaylistTest.java.txt PlaylistTest.java >/dev/null \
+      && say "  No, the tests are as slide 11 left them." \
+      || say "  YES. Reject it: the agent changed the tests."
+    say "Ask: where does it store the songs already played?"
+    echo ;;
+  17)
+    cp $S/17-fixed-Playlist.java.txt Playlist.java
+    cp $S/11-new-test-PlaylistTest.java.txt PlaylistTest.java
+    banner 17 "One correct version: the toPlay list"
+    say "Changed Playlist.java. Point at the toPlay field and the refill in next()."
+    expect "passed 13, failed 0"
+    ./run-tests.sh ;;
+  *)
+    printf '\n  \033[1mDemo slides\033[0m (run from this folder)\n\n'
+    say "./slide 3      slides 3-7   session 19's Playlist (also the reset)  12 pass"
+    say "./slide 10     obvious fix                                          12 pass"
+    say "./slide 11     new test                                             1 fails"
+    say "./slide 16     agent prompt on the clipboard"
+    say "./slide diff   read what the agent changed"
+    say "./slide 17     backup fix                                           13 pass"
+    echo ;;
+esac

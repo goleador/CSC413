@@ -1,0 +1,39 @@
+/* Session 20 (from session 19): code slides, side-by-side columns, output blocks, chess boards. */
+
+.slide.code pre { font-size: 0.68em; }
+.slide.code pre code { line-height: 1.4; }
+.slide.code.dense pre { font-size: 0.58em; }
+.slide.code .cols {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+}
+.slide.code .cols pre { font-size: 0.62em; }
+
+/* Two blocks side by side, equal width. */
+.slide .cols.halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.slide.code .cols.halves pre { font-size: 0.56em; }
+
+.slide pre.output { font-size: 0.62em; }
+.slide pre.output code { line-height: 1.35; }
+.slide .cols h3 { font-size: 0.8em; margin: 0 0 0.4em; }
+
+.slide.wide table { max-width: none; }
+.slide.wide.small table { font-size: 0.8em; }
+
+/* Chess boards: three in a row, or one beside a list. */
+.slide .boards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2em;
+    align-items: start;
+}
+.slide figure { margin: 0; text-align: center; }
+.slide figure img { display: block; width: 100%; max-width: 15em; max-height: 46vh; height: auto; margin: 0 auto; }
+.slide .board-cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+.slide .board-cols figure img { max-height: 54vh; }
+.slide p.cap { font-size: 0.62em; max-width: none; margin: 0.4em auto 0; text-align: left; }
+
+@media screen and (max-width: 760px) {
+    html, body { overflow-y: auto; }
+    .slide .boards { grid-template-columns: 1fr; }
+}
