@@ -88,9 +88,9 @@ Class time combines short lectures, live coding, in-class design exercises, and 
 - **More views** — beyond M7's two, render the board another way, with the rule that you may not modify the model, the engine, or the controller to do it. Handout: `assignments/bonus-alternative-views/`.
 - **A computer opponent** — a move-choosing AI, from random through greedy to minimax. There is no starter interface for this one on purpose: designing it is the exercise.
 
-**How it's structured:** the project advances through numbered milestones (M0–M10), each a tagged Git commit plus a short demo or an automated test run. Early milestones establish the domain model and the piece hierarchy; mid-semester milestones add design patterns, architecture (MVC), and legality rules; and a dedicated **testing milestone** has you validate your move generator against published *perft* counts in JUnit — so a rules bug shows up as a wrong number rather than a silent defect. The final milestone is an individual walkthrough in which you explain and defend your design decisions.
+**How it's structured:** the project advances through numbered milestones (M0–M9), each a tagged Git commit plus a short demo or an automated test run. Early milestones establish the domain model and the piece hierarchy; mid-semester milestones add design patterns, architecture (MVC), and legality rules. **M8** adds castling and en passant and proves them against published *perft* counts in JUnit, so a rules bug shows up as a wrong number rather than a silent defect. **M9** is an extension of your own choosing: you pitch it, build it, show it on demo day, and answer questions about your own code there (the defense).
 
-**Team size:** through M6, the project may be done **individually or in groups of 2–4**. **From M7 on, every student keeps their own repository and submits individually**, and works in a **comparison group of 1–3** of their choosing: members read each other's generated code, compare it, and may adopt ideas (rewritten and cited). A student working alone compares several runs of their own instead. Individual assignments and exams remain individual work regardless of your group.
+**Team size:** through M6, the project may be done **individually or in groups of 2–4**. **From M7 on, every student keeps their own repository and submits individually**, and works in a **comparison group of 1–3** of their choosing: members read each other's generated code, compare it, and may adopt ideas (rewritten and cited). A student working alone compares several runs of their own instead. **For M9, you work in a group of 2–4 in one shared repository**, and each member owns, explains, and is graded on a named part. Individual assignments and exams remain individual work regardless of your group.
 
 ---
 
@@ -98,12 +98,16 @@ Class time combines short lectures, live coding, in-class design exercises, and 
 
 | Component | Weight | Notes |
 |---|---|---|
-| **Semester project** (milestones M0–M10, incl. final defense) | **40%** | Graded across the term at each milestone |
+| **Semester project** (milestones M0–M9, incl. the defense) | **40%** | Graded across the term at each milestone. Your lowest milestone score among M0–M8 is dropped. |
 | **Programming assignments / labs** | **15%** | Smaller, skill-building exercises |
 | **Midterm exam** | **15%** | Wed Oct 21 (week 9); covers OO foundations through information hiding (weeks 1–7) |
 | **Final exam** | **20%** | Cumulative; scheduled in finals week |
 | **Attendance** | **10%** | Up to 5 absences without penalty; each further absence reduces this component |
 | **Total** | **100%** | |
+
+**Dropped milestone.** Your lowest score among M0–M8 is dropped, including a missing one (a zero). M9 is never dropped.
+
+**Extra credit.** M9 earns up to 20% extra on M9 for the stretch goal named in your pitch, working and checked by the M9 deadline. The bonus tracks above also earn extra credit.
 
 **Grading scale (standard ±):** A 93–100, A− 90–92, B+ 87–89, B 83–86, B− 80–82, C+ 77–79, C 73–76, C− 70–72, D+ 67–69, D 63–66, D− 60–62, F below 60.
 
@@ -119,6 +123,10 @@ Class time combines short lectures, live coding, in-class design exercises, and 
 
 > **Revision, October 25.** The Wednesday October 14 class was cancelled as well, so UML was not delivered in week 8. UML is delivered Monday October 26, and week 10's two patterns, Command and State, share Wednesday October 28. M5 (king safety and check) opens October 26 and is due Monday November 2; it includes the engine diagrams that were M6. Week 11 onward is unchanged.
 
+> **Revision, December 1.** The last milestones are renumbered M8 and M9. **M8** (castling and en passant, proved by perft, with FEN loading and a decision record) opened Monday November 30 and is due Monday December 7. **M9** is your own extension: pitch due Thursday December 3, in groups of 2–4 with one shared repository; demo day and the individual defense Wednesday December 9 (five minutes per group); final submission Monday December 14. Your lowest milestone among M0–M8 is dropped, and M9's stretch goal earns extra credit (see Grading).
+
+> **Revision, December 2.** The final exam's format is to be announced. Bring your computer with its charger, and a pencil and an eraser. If we use computers, everyone sits in the front rows, so I can walk round the room.
+
 | Wk | Week of | Topic | Project milestone | Notes |
 |---|---|---|---|---|
 | 1 | Aug 24 | Course intro; project overview; policies; Git basics | M0a — repo & environment setup | Classes begin Aug 24 |
@@ -133,11 +141,11 @@ Class time combines short lectures, live coding, in-class design exercises, and 
 | 10 | Oct 26 | Mon: UML: class and sequence diagrams · Wed: Design Patterns II: Command, State (behavioral) | M5 — king safety → **check detection**, with engine diagrams (opens Mon, due Mon Nov 2) | |
 | 11 | Nov 2 | Mon: **MVC**; logic vs. presentation · Wed: generating views with an AI coding agent (both on Zoom) | M6 — the controller and the end of the game (opens Mon, due Mon Nov 9) | |
 | 12 | Nov 9 | Debugging with IntelliJ; stack traces; logging; reading code | **M7 — Swing and another view, generated with AI** (opens Mon, due Mon Nov 16) | **Veterans Day Wed Nov 11 — no class; only Mon Nov 9 meets** |
-| 13 | Nov 16 | Unit testing with JUnit; test design; edge cases; regression | **M8 — perft test harness** | Withdrawal deadline (serious/compelling) Nov 16 |
+| 13 | Nov 16 | Unit testing with JUnit; test design; edge cases; regression (Mon cancelled; Wed Nov 18 on Zoom) | M7 due Mon Nov 16 | Withdrawal deadline (serious/compelling) Nov 16 |
 | 14 | Nov 23 | *Thanksgiving recess — no class* | *(buffer)* | **Full week off — no Mon Nov 23 or Wed Nov 25 session** |
-| 15 | Nov 30 | Software maintenance; evolution; technical debt; documentation | M9 — add castling & en passant | Special moves that depend on *history*, not just the board |
-| 16 | Dec 7 | Course wrap-up; review; project presentations | M10 — integration, docs, demo/defense | **Last day of classes Fri Dec 11** |
-| 17 | Dec 14 | **Final exam — Mon, Dec 14, 8:00–10:00 AM** | Final project submission & defense | Per SFSU final-exam schedule (MW 8:00 AM → Mon Dec 14, Thornton 210) |
+| 15 | Nov 30 | Mon: software maintenance; changing code safely; castling and en passant · Wed: start your perft test; M9 groups and pitches | **M8 — special moves, proved by perft** (opens Mon, due Mon Dec 7) · M9 pitch due Thu Dec 3 | Special moves that depend on *history*, not just the board |
+| 16 | Dec 7 | Mon: review for the final; M8 retrospective · Wed: **demo day and defenses** | M8 due Mon Dec 7 · **M9 demo and defense Wed Dec 9** | **Last day of classes Fri Dec 11** |
+| 17 | Dec 14 | **Final exam — Mon, Dec 14, 8:00–10:00 AM** (format to be announced) | **M9 due Mon Dec 14, 11:59 PM** | Per SFSU final-exam schedule (MW 8:00 AM → Mon Dec 14, Thornton 210) |
 
 ---
 
@@ -151,7 +159,8 @@ AI coding assistants are part of modern software development, and this course do
 
 - **Permitted, with disclosure, on the project and programming assignments.** You may use AI tools to explain concepts, suggest approaches, or help debug — but you must briefly **disclose** what tool you used and how (a note in your commit message or a `AI-USE.md` in your repo).
 - **You own everything you submit.** You are responsible for understanding every line. If you cannot explain your code, it does not count as yours — and milestone defenses, demos, and code reviews exist specifically to check that understanding. Submitting code you cannot explain is treated as an integrity violation.
-- **Coding agents.** You may run a coding agent (Codex, Claude Code, Copilot's agent mode, and others) locally against your own repository. Give it written instructions on what it may and may not change, and check its work as you would a teammate's. M7 shows how.
+- **Coding agents.** You may run a coding agent (Codex, Claude Code, Copilot's agent mode, and others) locally against your own repository. Give it written instructions on what it may and may not change, and check its work as you would a teammate's. M7 shows how. From M8 on, agents are encouraged for any code, the rules included; your tests, decision records, and written submissions are how you show you own the result.
+- **Write-ups are in your own words.** An AI tool may check the facts in a submission or decision record; it may not write the sentences.
 - **Not permitted on exams** or any assessment marked closed-resource.
 - **Never paste** private course materials, exam questions, or another student's work into an external AI service.
 

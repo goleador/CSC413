@@ -1,0 +1,83 @@
+/* Session 21 (from session 20): code slides, side-by-side columns, output blocks, chess boards. */
+
+.slide.code pre { font-size: 0.68em; }
+.slide.code pre code { line-height: 1.4; }
+.slide.code.dense pre { font-size: 0.58em; }
+.slide.code .cols {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+}
+.slide.code .cols pre { font-size: 0.62em; }
+
+/* Two blocks side by side, equal width. */
+.slide .cols.halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.slide.code .cols.halves pre { font-size: 0.56em; }
+
+.slide pre.output { font-size: 0.62em; }
+.slide pre.output code { line-height: 1.35; }
+.slide .cols h3 { font-size: 0.8em; margin: 0 0 0.4em; }
+
+.slide.wide table { max-width: none; }
+.slide.wide.small table { font-size: 0.8em; }
+
+/* Chess boards: three in a row, or one beside a list. */
+.slide .boards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.2em;
+    align-items: start;
+}
+.slide figure { margin: 0; text-align: center; }
+.slide figure img { display: block; width: 100%; max-width: 15em; max-height: 46vh; height: auto; margin: 0 auto; }
+.slide .board-cols { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+.slide .board-cols figure img { max-height: 54vh; }
+.slide p.cap { font-size: 0.62em; max-width: none; margin: 0.4em auto 0; text-align: left; }
+
+/* A diagram that needs the full slide width. */
+.slide figure.wide-figure img { max-width: 36em; max-height: 48vh; }
+
+/* A quotation students should remember: large, with the source under it. */
+.slide blockquote.quote { font-size: 1.45em; line-height: 1.35; font-style: italic; max-width: 32ch; border-left: 0.2em solid var(--sfsu-gold); padding-left: 0.8em; margin: 0.4em 0 0.3em; }
+
+/* A FEN string on one line, full width. */
+.slide pre.fen { font-size: 0.95em; white-space: pre; overflow-x: auto; }
+.slide.boards-slide pre.fen + .cols figure img { max-height: 44vh; }
+
+@media screen and (max-width: 760px) {
+    html, body { overflow-y: auto; }
+    .slide .boards { grid-template-columns: 1fr; }
+}
+
+/* A step-by-step trace: compact rows, indentation shows recursion depth. */
+.slide table.trace { font-size: 0.62em; max-width: 34em; }
+.slide table.trace td, .slide table.trace th { padding: 0.2em 0.8em; }
+.slide table.trace td.d2 { padding-left: 2.2em; }
+.slide table.trace td.d3 { padding-left: 3.6em; }
+
+/* Kiwipete drawn together: the FEN on top, the board fills one rank per
+   arrow press. The rank being asked about is gold in the FEN and outlined
+   on the board. */
+.slide.rank-board pre.fen { margin-bottom: 0.5em; }
+.slide.rank-board .cols { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 2em; }
+.slide.rank-board svg.rank-steps { display: block; height: 56vh; width: auto; }
+.slide.rank-board ul { font-size: 0.9em; }
+.slide.rank-board .seg { padding: 0.05em 0.15em; border-radius: 4px; transition: background 0.2s, color 0.2s; }
+.slide.rank-board .sep { color: var(--muted, #6B6B6B); }
+.slide.rank-board svg .hl { opacity: 0; transition: opacity 0.2s; }
+.slide.rank-board .reveal { transform: none; }
+.slide.rank-board:not(:has(.rank-8.shown)) .seg-8 { background: #C99700; color: #fff; }
+.slide.rank-board:not(:has(.rank-8.shown)) .hl-8 { opacity: 1; }
+.slide.rank-board:has(.rank-8.shown):not(:has(.rank-7.shown)) .seg-7 { background: #C99700; color: #fff; }
+.slide.rank-board:has(.rank-8.shown):not(:has(.rank-7.shown)) .hl-7 { opacity: 1; }
+.slide.rank-board:has(.rank-7.shown):not(:has(.rank-6.shown)) .seg-6 { background: #C99700; color: #fff; }
+.slide.rank-board:has(.rank-7.shown):not(:has(.rank-6.shown)) .hl-6 { opacity: 1; }
+.slide.rank-board:has(.rank-6.shown):not(:has(.rank-5.shown)) .seg-5 { background: #C99700; color: #fff; }
+.slide.rank-board:has(.rank-6.shown):not(:has(.rank-5.shown)) .hl-5 { opacity: 1; }
+.slide.rank-board:has(.rank-5.shown):not(:has(.rank-4.shown)) .seg-4 { background: #C99700; color: #fff; }
+.slide.rank-board:has(.rank-5.shown):not(:has(.rank-4.shown)) .hl-4 { opacity: 1; }
+.slide.rank-board:has(.rank-4.shown):not(:has(.rank-3.shown)) .seg-3 { background: #C99700; color: #fff; }
+.slide.rank-board:has(.rank-4.shown):not(:has(.rank-3.shown)) .hl-3 { opacity: 1; }
+.slide.rank-board:has(.rank-3.shown):not(:has(.rank-2.shown)) .seg-2 { background: #C99700; color: #fff; }
+.slide.rank-board:has(.rank-3.shown):not(:has(.rank-2.shown)) .hl-2 { opacity: 1; }
+.slide.rank-board:has(.rank-2.shown):not(:has(.rank-1.shown)) .seg-1 { background: #C99700; color: #fff; }
+.slide.rank-board:has(.rank-2.shown):not(:has(.rank-1.shown)) .hl-1 { opacity: 1; }

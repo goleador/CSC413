@@ -1,0 +1,68 @@
+#!/bin/sh
+# Puts the demo code in the state a slide shows, then runs it.
+#
+#   ./slide       list the demo slides
+#   ./slide 13    every ordering of A, B, C (also the reset)
+#   ./slide 15    orderings without the unchoose step: only [A, B, C]
+#   ./slide 17    perft for tic-tac-toe, depth 1 to 6
+#   ./slide 18    undo forgets to clear the square: 9, 8, 7, 6, 5, 4
+#   ./slide 19    back to the correct undo, and run TicTacToeTest
+#
+# IntelliJ reloads the files on its own.
+cd "$(dirname "$0")"
+S=steps
+
+banner() {
+  printf '\n\033[1;30;43m  SLIDE %s  \033[0m \033[1m%s\033[0m\n' "$1" "$2"
+}
+say() { printf '  %s\n' "$@"; }
+expect() { printf '\n  \033[1mExpect:\033[0m %s\n\n' "$1"; }
+run() {
+  OUT=$(mktemp -d)
+  javac -d "$OUT" "$1.java" && java -cp "$OUT" "$1"
+}
+
+case "$1" in
+  13|reset)
+    cp $S/correct-Orderings.java.txt Orderings.java
+    cp $S/correct-TicTacToe.java.txt TicTacToe.java
+    banner 13 "Choose, explore, unchoose"
+    say "Orderings.java. Point at the three commented lines."
+    expect "six orderings: ABC, ACB, BAC, BCA, CAB, CBA"
+    run Orderings ;;
+  15)
+    cp $S/broken-Orderings.java.txt Orderings.java
+    banner 15 "What if we forget to unchoose?"
+    say "Changed Orderings.java: the unchoose line is commented out."
+    say "Ask first: how many orderings will it print?"
+    expect "only [A, B, C]"
+    run Orderings ;;
+  17)
+    cp $S/correct-Orderings.java.txt Orderings.java
+    cp $S/correct-TicTacToe.java.txt TicTacToe.java
+    banner 17 "Perft for tic-tac-toe"
+    say "TicTacToe.java. Point at perft(): choose, explore, unchoose. Orderings.java is fixed again."
+    expect "9, 72, 504, 3,024, 15,120, 54,720"
+    run TicTacToe ;;
+  18)
+    cp $S/broken-undo-TicTacToe.java.txt TicTacToe.java
+    banner 18 "undo forgets to clear the square"
+    say "Changed TicTacToe.java: undo() no longer clears the square."
+    say "Ask first: what will depth 1 print? depth 2?"
+    expect "9, 8, 7, 6, 5, 4: only the first branch is counted"
+    run TicTacToe ;;
+  19)
+    cp $S/correct-TicTacToe.java.txt TicTacToe.java
+    banner 19 "Perft as a JUnit test"
+    say "TicTacToe.java is correct again. The test is TicTacToeTest.java."
+    expect "passed 6, failed 0"
+    ./run-tests.sh ;;
+  *)
+    printf '\n  \033[1mDemo slides\033[0m (run from this folder)\n\n'
+    say "./slide 13     every ordering of A, B, C (also the reset)  6 orderings"
+    say "./slide 15     forget to unchoose                          only [A, B, C]"
+    say "./slide 17     perft for tic-tac-toe                       9 ... 54,720"
+    say "./slide 18     undo forgets to clear the square            9, 8, 7, 6, 5, 4"
+    say "./slide 19     correct again, run TicTacToeTest            6 pass"
+    echo ;;
+esac

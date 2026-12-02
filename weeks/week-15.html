@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 15 — Software maintenance | CSC 413</title>
+    <link href="../assets/course.css" rel="stylesheet"/>
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <img src="../assets/profile.jpeg" alt="Instructor Profile" class="instructor-profile">
+            <h1>CSC <span>413</span>: Software Development</h1>
+        </div>
+        <button class="mobile-menu-btn">☰</button>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="../index.html">Course home</a></li>
+                <li><a href="../index.html#overview">Overview</a></li>
+                <li><a href="../index.html#calendar">Calendar</a></li>
+                <li><a href="../index.html#tools">Tools</a></li>
+                <li><a href="../index.html#resources">Resources</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <p class="week-kicker">Week 15 · November 30 – December 4</p>
+        <h2>Software maintenance</h2>
+        <p>Changing code safely when a new feature breaks something the design assumes: find the assumption, pin
+            the old behaviour with tests, write the new behaviour as a failing test, then change it. On your engine,
+            that is castling and en passant, proved by perft. On Wednesday you start the perft test and pitch M9.</p>
+        <p class="semester-display">Due: <strong>M9 pitch — Thursday, December 3, 11:59 PM</strong> ·
+            <strong>M8 — Monday, December 7, 11:59 PM</strong></p>
+    </div>
+</section>
+<main class="main-content container">
+    <section id="topics" class="card">
+        <div class="section-header">
+            <h3><span class="emoji-icon">📋</span>Topics covered</h3>
+            <div class="theme-toggle">
+                <span>🌞</span>
+                <label class="switch"><input type="checkbox" id="theme-switch"><span class="slider round"></span></label>
+                <span>🌙</span>
+            </div>
+        </div>
+        <div class="callout"><strong>Wednesday is mostly work time.</strong> Bring a laptop with your engine open and
+            <code>./mvnw test</code> green, and one M9 idea. You'll form your M9 group of 2–4 in class.</div>
+        <h4>Monday — Software maintenance</h4>
+        <ul>
+            <li>Recap of <code>Playlist</code> and its tests, then a new feature: shuffle.</li>
+            <li>Why the obvious fix passes the old tests and fails the new one.</li>
+            <li>Finding the assumption: what the feature needs against what the fields hold.</li>
+            <li>Changing it safely: old tests, a new failing test, the agent, the diff.</li>
+            <li>The rules of castling and en passant, and the history your engine doesn't keep.</li>
+        </ul>
+        <h4>Wednesday — Evolving and testing complex software</h4>
+        <ul>
+            <li>How do we know a big change hasn't broken anything? A short introduction to backtracking, then perft as a testing tool.</li>
+            <li>FEN: starting perft from any position.</li>
+            <li>Starting your perft test: green on the start position, red on Kiwipete.</li>
+            <li>Forming your M9 group (2–4). The pitch is due Thursday.</li>
+        </ul>
+    </section>
+
+    <section id="sessions" class="card">
+        <h3><span class="emoji-icon">🎓</span>Sessions</h3>
+        <h4>Monday, November 30 — Software maintenance</h4>
+        <ul class="resource-list">
+            <li><a href="../lectures/session-20-evolution/slides.html">Session 20 slides</a></li>
+            <li><a href="../guide.html?d=lectures/session-20-evolution/notes">Session 20 notes</a> — shuffle,
+                finding the assumption, changing it safely, castling and en passant with boards</li>
+            <li><a href="../lectures/session-20-evolution/demo/Playlist.java" download>Playlist.java</a> — session 19's playlist, where class starts</li>
+            <li><a href="../lectures/session-20-evolution/demo/PlaylistTest.java" download>PlaylistTest.java</a> — its tests</li>
+        </ul>
+        <h4>Wednesday, December 2 — Evolving and testing complex software</h4>
+        <ul class="resource-list">
+            <li><a href="../lectures/session-21-studio/slides.html">Session 21 slides</a></li>
+            <li><a href="../guide.html?d=lectures/session-21-studio/notes">Session 21 notes</a> — working with existing code, backtracking,
+                perft and test oracles, FEN, your perft test, and M9</li>
+            <li><a href="../lectures/session-21-studio/demo/Orderings.java" download>Orderings.java</a> — every ordering of A, B and C: choose, explore, unchoose</li>
+            <li><a href="../lectures/session-21-studio/demo/TicTacToe.java" download>TicTacToe.java</a> — perft for tic-tac-toe</li>
+            <li><a href="../lectures/session-21-studio/demo/TicTacToeTest.java" download>TicTacToeTest.java</a> — perft as a JUnit test</li>
+        </ul>
+    </section>
+
+    <section id="milestones" class="card">
+        <h3><span class="emoji-icon">♜</span>Milestones</h3>
+        <p><strong>M8 — special moves, proved by perft. Due Monday, December 7 at 11:59 PM.</strong>
+            <a href="../guide.html?d=assignments/m8-special-moves/handout">M8 handout</a></p>
+        <p><strong>M9 — your engine, your idea</strong>, in groups of 2–4. Pitch due Thursday, December 3 at 11:59 PM; demo day and
+            defenses Wednesday, December 9; due Monday, December 14 at 11:59 PM. The stretch goal in your pitch
+            earns up to 20% extra on M9.
+            <a href="../guide.html?d=assignments/m9-your-idea/handout">M9 handout</a></p>
+        <p class="muted"><small>Your lowest milestone among M0–M8 is dropped. See the
+            <a href="../guide.html?d=Syllabus">syllabus</a>.</small></p>
+    </section>
+
+    <section id="guides" class="card">
+        <h3><span class="emoji-icon">📚</span>Guides for this week</h3>
+        <ul class="resource-list">
+            <li><a href="../guide.html?d=lectures/session-19-unit-testing/notes">Session 19 notes</a> — <code>@ParameterizedTest</code>, oracles, and perft</li>
+            <li><a href="https://www.chessprogramming.org/Perft_Results" target="_blank">Perft results</a> (Chess Programming Wiki)</li>
+            <li><a href="https://www.chessprogramming.org/Forsyth-Edwards_Notation" target="_blank">Forsyth–Edwards Notation</a> (Chess Programming Wiki)</li>
+        </ul>
+    </section>
+
+    <nav class="week-nav">
+        <a href="week-13.html">← Week 13</a>
+        <a href="../index.html#calendar">Course home</a>
+    </nav>
+</main>
+
+<footer>
+    <div class="container">
+        <p>CSC 413 — Software Development · San Francisco State University</p>
+        <p>&copy; <span id="current-year">2026</span> Rodrigo Oliveira</p>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    // Footer year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Theme toggle, remembered across visits
+    const themeSwitch = document.getElementById('theme-switch');
+    const body = document.body;
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-theme');
+        themeSwitch.checked = true;
+    }
+    themeSwitch.addEventListener('change', function () {
+        body.classList.toggle('dark-theme', this.checked);
+        localStorage.setItem('theme', this.checked ? 'dark' : 'light');
+    });
+
+    // Profile image hover
+    const profileImg = document.querySelector('.instructor-profile');
+    profileImg.addEventListener('mouseover', () => {
+        profileImg.style.boxShadow = '0 0 15px var(--sfsu-gold)';
+    });
+    profileImg.addEventListener('mouseout', () => {
+        profileImg.style.boxShadow = '0 2px 4px rgba(0,0,0,0.2)';
+    });
+</script>
+</body>
+</html>

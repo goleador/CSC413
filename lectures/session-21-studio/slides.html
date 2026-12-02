@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC 413 — Session 21: Evolving and testing complex software</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="deck-label">CSC 413 · Session 21</div>
+<div class="deck">
+
+<section class="slide title">
+    <p class="kicker">CSC 413 · Week 15 · Wednesday Dec 2</p>
+    <h1>Evolving and testing complex software</h1>
+    <h3>How do we change software safely, without breaking what already works?</h3>
+    <p class="muted">San Francisco State University</p>
+    <aside class="notes">Today has one question: how do you change a large program without breaking what already works? We answer it for your engine, which is about to get castling and en passant. On the way we borrow one idea from algorithms, backtracking, and use it as a testing tool.</aside>
+</section>
+
+<section class="slide">
+    <h2>Here's what we'll cover</h2>
+    <ol>
+        <li><strong>Working with existing code</strong>: it's most of the job</li>
+        <li><strong>The challenge of testing a chess engine</strong>: why 83 tests aren't enough</li>
+        <li><strong>A gentle introduction to backtracking</strong></li>
+        <li><strong>Perft</strong>: backtracking as a testing tool</li>
+        <li><strong>FEN</strong>: testing specific chess positions</li>
+        <li><strong>Your M8 work</strong>, 20 minutes in class</li>
+        <li><strong>M9 and announcements</strong></li>
+    </ol>
+    <aside class="notes">Parts 1 and 2 are the problem. Parts 3 to 5 build the tool that answers it. Part 6 is you using it on your engine, and part 7 is the end of the course.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 1 of 7</p>
+    <h1>Working with existing code</h1>
+    <aside class="notes">Before the engine, the bigger picture. If you work as a software engineer, this is most of the job.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 1 · Existing code</p>
+    <h2>Most of the job is changing code that already works</h2>
+    <ul>
+        <li>Maintenance is <strong>40 to 80 percent</strong> of what software costs, about 60 on average.</li>
+        <li>About <strong>60 percent</strong> of maintenance is adding features, not fixing bugs.</li>
+    </ul>
+    <p class="muted">Robert Glass, <em>Facts and Fallacies of Software Engineering</em>, 2003</p>
+    <p class="reveal gold">Your first job will most likely start in a codebase someone else wrote.</p>
+    <aside class="notes">This course had you write an engine from nothing, which is the rare case. At work you'll join a team with years of code, and your first tickets will be changes to it, like Monday's shuffle. The skill is reading and changing code safely, and it's the one that lasts.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 1 · Existing code</p>
+    <h2>Including your own code</h2>
+    <blockquote class="quote">Any code of your own that you haven't looked at for six or more months might as well have been written by someone else.</blockquote>
+    <p class="muted">Eagleson's law</p>
+    <p class="reveal gold">Write code, tests, and decision records for a reader who has forgotten everything, including you.</p>
+    <aside class="notes">It doesn't take six months. I wrote Playlist for session 18, and to teach Monday I had to read it again like a stranger. Your M1 code is three months old: open it tonight and see how much you remember.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 1 · Existing code</p>
+    <h2>Five habits for code you didn't write, or don't remember</h2>
+    <ol>
+        <li><strong>Run it.</strong> Build it, run it, and run the tests before you read a line.</li>
+        <li><strong>Read the tests.</strong> They say what the code promises.</li>
+        <li><strong>Check the coverage.</strong> Which lines do the tests never run?</li>
+        <li><strong>Ask, then check.</strong> Let an AI explain; confirm every claim in the code.</li>
+        <li><strong>Write it down.</strong> A diagram, a comment, a decision record.</li>
+    </ol>
+    <p class="gold">Then, before you change anything, find what it assumes. That was Monday.</p>
+    <aside class="notes">Copy these five down; they work on any codebase, in any language. Running it first tells you whether you're starting from something that works. The tests are the closest thing to a specification most projects have. For habit 4, start the request with "Don't change anything" and ask for file and line, then open the file: an agent can be confidently wrong about code it skimmed. The notes have example questions.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 1 · Habit 3</p>
+    <h2>Check the coverage: which lines did the tests run?</h2>
+    <div class="cols">
+        <pre><code>void shuffle(Random random) {
+    this.random = random;
+}
+
+Song next() {
+    if (random != null) {
+        current = random.nextInt(songs.size());
+    } else {
+        current++;
+        ...</code></pre>
+        <div>
+            <p>Monday's obvious fix, with the 12 old tests, run with coverage.</p>
+            <p class="reveal gold"><code>shuffle</code> and the first branch are never run. Tests only check the code they run.</p>
+        </div>
+    </div>
+    <aside class="notes">[Demo: in session 20's demo folder, ./slide 10, then right-click PlaylistTest → More Run/Debug → Run with Coverage.] IntelliJ marks each line green if a test ran it and red if none did. Red lines are code nobody has checked. Green only means a test ran it, not that the test checked the result: that was session 19's point about weak tests.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 2 of 7</p>
+    <h1>The challenge of testing a chess engine</h1>
+    <aside class="notes">Now your engine. M8 changes code at its centre, so this question is the whole milestone.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Testing a chess engine</p>
+    <h2>M8 adds two moves that depend on the game's history</h2>
+    <div class="cols">
+        <div>
+            <h3>Castling</h3>
+            <p>Legal only if this king and this rook have never moved.</p>
+        </div>
+        <div>
+            <h3>En passant</h3>
+            <p>Legal only right after a pawn moves two squares.</p>
+        </div>
+    </div>
+    <p class="reveal">The board doesn't show history, so core classes will change: <code>Move</code>, <code>Board</code>, <code>Game</code>.</p>
+    <p class="reveal gold">How will you know you haven't broken a move that worked yesterday?</p>
+    <aside class="notes">Every other move so far was legal or not just from where the pieces stand. These two depend on what happened earlier, which is Monday's Playlist problem: remembering where you are, not where you've been. Changing those classes can break moves that work today. Ask the room how they would find out.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Testing a chess engine</p>
+    <h2>Why your 83 tests aren't enough</h2>
+    <ul>
+        <li>Each test checks one position someone thought of.</li>
+        <li>Chess has more positions than anyone could write tests for.</li>
+        <li>A bug can hide in a position nobody wrote down.</li>
+    </ul>
+    <p class="reveal gold">Could we check millions of positions without writing a test for each one?</p>
+    <aside class="notes">Your tests are good at the cases you imagined. The bugs in move generators live in the cases nobody imagined: a pinned pawn capturing en passant, a castle through a square attacked by a knight. The answer is perft. It's built on an idea from algorithms called backtracking, so that comes first, on a much smaller problem.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 3 of 7</p>
+    <h1>A gentle introduction to backtracking</h1>
+    <aside class="notes">Just enough backtracking to understand perft. CSC 510 covers it properly: analysis, pruning, and classic problems.</aside>
+</section>
+
+<section class="slide boards-slide">
+    <p class="kicker">Part 3 · Backtracking</p>
+    <h2>Every ordering of A, B and C</h2>
+    <figure class="wide-figure">
+        <img src="diagrams/svg/orderings-tree.svg" alt="A decision tree: start, then A, B or C, then the two remaining letters, ending in the six orderings ABC, ACB, BAC, BCA, CAB, CBA. The path to ABC is highlighted.">
+    </figure>
+    <p>Choose A, then B, then C: <strong>ABC</strong>. Go back one step and choose differently: <strong>ACB</strong>.</p>
+    <p class="reveal gold">Going back to try another choice is backtracking. Each decision is a branch in a tree.</p>
+    <aside class="notes">Follow the gold path: A, then B, then C, and we have ABC. Then step back to A and take the other branch, C then B. After both orderings that start with A, step back to the start and choose B. Six leaves, six orderings.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 3 · Backtracking</p>
+    <h2>The pattern: choose, explore, unchoose</h2>
+    <div class="cols">
+        <pre><code>private static final List&lt;Character&gt; LETTERS = List.of('A', 'B', 'C');
+
+static void orderings(List&lt;Character&gt; chosen) {
+    if (chosen.size() == LETTERS.size()) {
+        System.out.println(chosen);
+        return;
+    }
+    for (char letter : LETTERS) {
+        if (chosen.contains(letter)) {
+            continue;
+        }
+        chosen.add(letter);                 // choose
+        orderings(chosen);                  // explore
+        chosen.remove(chosen.size() - 1);   // unchoose
+    }
+}</code></pre>
+        <div>
+            <p>Exploring is the same problem with one fewer choice, so the method calls itself.</p>
+            <p class="reveal gold">Recursion lets the same few lines handle any number of decisions.</p>
+        </div>
+    </div>
+    <aside class="notes">[Demo: ./slide 13] Three lines carry the pattern: add a letter, explore everything after it, remove it again. The check at the top stops the recursion when all three letters are chosen. Run it: six orderings, in the order of the tree.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 3 · Backtracking</p>
+    <h2>Tracing the first two orderings</h2>
+    <table class="trace">
+        <tr><th>Step</th><th>The list after it</th><th>Prints</th></tr>
+        <tr class="reveal"><td class="d1">choose A</td><td>[A]</td><td></td></tr>
+        <tr class="reveal"><td class="d2">choose B</td><td>[A, B]</td><td></td></tr>
+        <tr class="reveal"><td class="d3">choose C</td><td>[A, B, C]</td><td><strong>ABC</strong></td></tr>
+        <tr class="reveal"><td class="d3">unchoose C</td><td>[A, B]</td><td></td></tr>
+        <tr class="reveal"><td class="d2">unchoose B</td><td>[A]</td><td></td></tr>
+        <tr class="reveal"><td class="d2">choose C</td><td>[A, C]</td><td></td></tr>
+        <tr class="reveal"><td class="d3">choose B</td><td>[A, C, B]</td><td><strong>ACB</strong></td></tr>
+        <tr class="reveal"><td class="d3">unchoose B</td><td>[A, C]</td><td></td></tr>
+        <tr class="reveal"><td class="d2">unchoose C</td><td>[A]</td><td></td></tr>
+        <tr class="reveal"><td class="d1">unchoose A</td><td>[ ]</td><td></td></tr>
+    </table>
+    <p class="reveal gold">Each unchoose puts the list back the way it was before that choice. Next, B goes first.</p>
+    <aside class="notes">One row per step; indentation shows how deep the recursion is. Before each unchoose row, ask: what does the list hold now? When it's empty again we're back at the start, and the loop tries B the same way.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 3 · Backtracking</p>
+    <h2>What if we forget to unchoose?</h2>
+    <div class="cols halves">
+        <pre><code>chosen.add(letter);                 // choose
+orderings(chosen);                  // explore
+// chosen.remove(chosen.size() - 1);   unchoose removed</code></pre>
+        <pre class="output reveal"><code>[A, B, C]</code></pre>
+    </div>
+    <p class="reveal gold">The list never shrinks, so every later branch starts with the letters already used. Changed state must be put back.</p>
+    <aside class="notes">[Demo: ./slide 15] Predict first: how many orderings will it print? Only one. After ABC, the list still holds A, B and C, so every other choice is skipped. Remember this bug: in perft, undo is the unchoose step.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 4 of 7</p>
+    <h1>Perft: backtracking as a testing tool</h1>
+    <aside class="notes">Same pattern, a game instead of letters, and a count instead of a printout.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · Perft</p>
+    <h2>Perft for tic-tac-toe: count every sequence of moves</h2>
+    <div class="cols">
+        <pre><code>long perft(int depth) {
+    if (depth == 0) {
+        return 1;
+    }
+    long total = 0;
+    for (int square : legalMoves()) {
+        play(square);                // choose
+        total += perft(depth - 1);   // explore
+        undo(square);                // unchoose
+    }
+    return total;
+}</code></pre>
+        <div>
+            <p>Squares instead of letters. A count instead of a printout.</p>
+            <p>Why return 1 when <code>depth</code> is 0?</p>
+            <p class="reveal gold">We've reached the end of one sequence of the length we're counting. It adds one.</p>
+        </div>
+    </div>
+    <aside class="notes">[Demo: ./slide 17] Perft counts every sequence of exactly depth moves; a move by either player counts as one. Nine first moves, eight replies to each: 72 at depth 2. We count the ends of the paths, so a call with depth 0 adds one. The whole program is in the demo folder; run it and you get 9, 72, 504, 3,024, 15,120 and 54,720.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · Perft</p>
+    <h2>The same bug: <code>undo</code> forgets to clear the square</h2>
+    <div class="cols halves">
+        <pre><code>void undo(int square) {
+    // squares[square] = ' ';   removed
+    toMove = toMove == 'X' ? 'O' : 'X';
+}</code></pre>
+        <pre class="output reveal"><code>depth 1: 9
+depth 2: 8
+depth 3: 7
+depth 4: 6
+depth 5: 5
+depth 6: 4</code></pre>
+    </div>
+    <p class="reveal gold">Only the first branch is counted. Every later move starts on a board full of marks nobody took back.</p>
+    <aside class="notes">[Demo: ./slide 18] Predict before I run it. Each depth starts from a new game, so the first branch is counted right; after that the board is full. The exact wrong numbers depend on the code, for example whether one game is reused for every depth. What matters is that they're wrong.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · Perft</p>
+    <h2>How did we know 9, 8, 7 was wrong?</h2>
+    <div class="cols">
+    <pre><code>@ParameterizedTest
+@CsvSource({
+    "1, 9",
+    "2, 72",
+    "3, 504",
+    "4, 3024",
+    "5, 15120",
+    "6, 54720",
+})
+void perftMatchesTheKnownCounts(int depth, long expected) {
+    assertEquals(expected, new TicTacToe().perft(depth));
+}</code></pre>
+        <div>
+            <p>We remembered the right counts. A test remembers them for us.</p>
+            <p class="reveal gold">A trusted source of right answers is a <strong>test oracle</strong>. For chess, the counts are published.</p>
+        </div>
+    </div>
+    <aside class="notes">[Demo: ./slide 19] Ask first: how did we know 9, 8, 7 was wrong? Only because we'd just seen 9, 72, 504; nobody will remember those next month, so we put them in a test, the @ParameterizedTest from session 19, one row per depth. For tic-tac-toe I checked the counts with a second program; for chess you don't have to, because they're published, and that's the next slide.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 4 · Perft</p>
+    <h2>Chess: the same algorithm, a much bigger tree</h2>
+    <table>
+        <tr><th>Depth</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+        <tr><td>Tic-tac-toe</td><td>9</td><td>72</td><td>504</td><td>3,024</td><td>15,120</td><td>54,720</td></tr>
+        <tr><td>Chess, from the start</td><td>20</td><td>400</td><td>8,902</td><td>197,281</td><td>4,865,609</td><td>119,060,324</td></tr>
+    </table>
+    <p class="reveal gold">The chess counts are published and checked. If your engine gets a different number, something is wrong.</p>
+    <aside class="notes">Your engine already has the three operations perft needs: legalMoves, play, and undoLastMove. Depth 4 runs all of your rules, check and pins included, on almost two hundred thousand positions. The counts are on the Chess Programming Wiki, and every serious engine matches them.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 4 · Perft</p>
+    <h2>Perft tests three operations: generate, play, undo</h2>
+    <table>
+        <tr><th>After</th><th>Undo must put back</th></tr>
+        <tr><td>Any move</td><td>The piece, anything it captured, the side to move</td></tr>
+        <tr><td>A castle</td><td>The king <em>and</em> the rook</td></tr>
+        <tr><td>En passant</td><td>The captured pawn, on its own square, not the one the capturer landed on</td></tr>
+        <tr><td>Every move</td><td>Castling rights and the en passant square, as they were</td></tr>
+    </table>
+    <p class="reveal gold">Castling and en passant are hard on all three: two pieces move, and extra state must come back.</p>
+    <aside class="notes">Perft plays and takes back millions of moves. If undo misses any row of this table, the counts go wrong, and the M8 grader also checks that perft leaves the game exactly as it found it.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 4 · Perft</p>
+    <h2>Matching counts don't prove the code is right</h2>
+    <p>Make <code>undo</code> forget to switch the turn back, but still clear the square:</p>
+    <table>
+        <tr><th>Depth</th><th>1–6</th><th>7</th><th>8</th><th>9</th></tr>
+        <tr><td>Correct</td><td>9 … 54,720</td><td>148,176</td><td>200,448</td><td>127,872</td></tr>
+        <tr><td>Turn not restored</td><td>the same</td><td>138,951</td><td>187,822</td><td>105,146</td></tr>
+    </table>
+    <p class="reveal gold">Test deep enough, from more than one position, and check directly that undo restores everything.</p>
+    <aside class="notes">This bug is invisible to all six rows of our test. It shows up only at depth 7. Two bugs can also cancel each other out and give a correct count. A count that's wrong proves a bug; a count that's right is strong evidence, not proof. That's why M8 asks for three positions and a check that the game is unchanged.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 5 of 7</p>
+    <h1>FEN: testing specific chess positions</h1>
+    <aside class="notes">Perft from the start position has a blind spot.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 5 · FEN</p>
+    <h2>Can perft from the start position test castling at depth 4?</h2>
+    <p class="reveal">No. Neither side can castle, or capture en passant, within four moves.</p>
+    <p class="reveal">Going deeper is slow: depth 6 is 119 million sequences.</p>
+    <p class="reveal gold">Instead, start perft from a position where castling and en passant are possible.</p>
+    <aside class="notes">Castling needs the knight and bishop out of the way first, which takes more than two moves for each side. So we need a way to set up any position, and a standard way to write one down. That's FEN.</aside>
+</section>
+
+<section class="slide boards-slide">
+    <p class="kicker">Part 5 · FEN</p>
+    <h2>The start position, as FEN</h2>
+    <pre class="fen"><code>rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</code></pre>
+    <div class="cols board-cols">
+        <div>
+            <ul>
+                <li>Rank 8 first, down to rank 1, split by <code>/</code></li>
+                <li>Each rank from a to h</li>
+                <li>Upper case white, lower case black: <code>K Q R B N P</code></li>
+                <li>A digit is that many empty squares</li>
+            </ul>
+        </div>
+        <figure>
+            <img src="diagrams/svg/fen-start.svg" alt="The standard starting position.">
+        </figure>
+    </div>
+    <aside class="notes">Read the first rank together: r n b q k b n r is black's back rank, a8 to h8. Then eight black pawns, then four empty ranks written as 8, then white's pawns and back rank. N is the knight, because K is taken by the king.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 5 · FEN</p>
+    <h2>Six fields, separated by spaces</h2>
+    <table>
+        <tr><th>Field</th><th>Start</th><th>Meaning</th></tr>
+        <tr><td>Pieces</td><td><code>rnbqkbnr/…</code></td><td>The board</td></tr>
+        <tr><td>Side to move</td><td><code>w</code></td><td><code>w</code> or <code>b</code></td></tr>
+        <tr><td>Castling rights</td><td><code>KQkq</code></td><td>Castles not yet ruled out by a king or rook move; <code>-</code> for none</td></tr>
+        <tr><td>En passant</td><td><code>-</code></td><td>The square a pawn just skipped, or <code>-</code></td></tr>
+        <tr><td>Halfmove clock</td><td><code>0</code></td><td>For the fifty-move rule; M8 can ignore it</td></tr>
+        <tr><td>Move number</td><td><code>1</code></td><td>M8 can ignore it</td></tr>
+    </table>
+    <aside class="notes">K is white kingside, Q white queenside, lower case for black. A right doesn't mean castling is legal right now: pieces may be in the way, or the king in check. It means the king and that rook haven't moved. After 1. e4 the en passant field would say e3, the square the pawn skipped. Notice which two fields you can't see on a board.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 5 · FEN</p>
+    <h2>A position is more than the board</h2>
+    <p>Two games can have the same pieces on the same squares and different legal moves.</p>
+    <ul>
+        <li>One king has moved and come back: no castling.</li>
+        <li>One pawn has just moved two squares: en passant is possible.</li>
+    </ul>
+    <p class="reveal gold">Where does your engine keep that? That's M8's design decision.</p>
+    <aside class="notes">That's why FEN has fields beyond the board, and it's the Playlist problem again. The castling and en passant fields are exactly the history your engine doesn't hold today.</aside>
+</section>
+
+<section class="slide rank-board">
+    <p class="kicker">Part 5 · FEN · Your turn, together</p>
+    <h2>Let's draw Kiwipete, one rank at a time</h2>
+    <pre class="fen"><code><span class="seg seg-8">r3k2r</span><span class="sep">/</span><span class="seg seg-7">p1ppqpb1</span><span class="sep">/</span><span class="seg seg-6">bn2pnp1</span><span class="sep">/</span><span class="seg seg-5">3PN3</span><span class="sep">/</span><span class="seg seg-4">1p2P3</span><span class="sep">/</span><span class="seg seg-3">2N2Q1p</span><span class="sep">/</span><span class="seg seg-2">PPPBBPPP</span><span class="sep">/</span><span class="seg seg-1">R3K2R</span> w KQkq - 0 1</code></pre>
+    <div class="cols">
+        <figure>
+<!-- svg:kiwipete-steps -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 372" width="372" height="372" role="img" class="rank-steps">
+<text x="10.0" y="27.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">8</text>
+<rect x="20" y="0" width="44" height="44" fill="#EEE6D2"/>
+<rect x="64" y="0" width="44" height="44" fill="#B58863"/>
+<rect x="108" y="0" width="44" height="44" fill="#EEE6D2"/>
+<rect x="152" y="0" width="44" height="44" fill="#B58863"/>
+<rect x="196" y="0" width="44" height="44" fill="#EEE6D2"/>
+<rect x="240" y="0" width="44" height="44" fill="#B58863"/>
+<rect x="284" y="0" width="44" height="44" fill="#EEE6D2"/>
+<rect x="328" y="0" width="44" height="44" fill="#B58863"/>
+<text x="10.0" y="71.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">7</text>
+<rect x="20" y="44" width="44" height="44" fill="#B58863"/>
+<rect x="64" y="44" width="44" height="44" fill="#EEE6D2"/>
+<rect x="108" y="44" width="44" height="44" fill="#B58863"/>
+<rect x="152" y="44" width="44" height="44" fill="#EEE6D2"/>
+<rect x="196" y="44" width="44" height="44" fill="#B58863"/>
+<rect x="240" y="44" width="44" height="44" fill="#EEE6D2"/>
+<rect x="284" y="44" width="44" height="44" fill="#B58863"/>
+<rect x="328" y="44" width="44" height="44" fill="#EEE6D2"/>
+<text x="10.0" y="115.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">6</text>
+<rect x="20" y="88" width="44" height="44" fill="#EEE6D2"/>
+<rect x="64" y="88" width="44" height="44" fill="#B58863"/>
+<rect x="108" y="88" width="44" height="44" fill="#EEE6D2"/>
+<rect x="152" y="88" width="44" height="44" fill="#B58863"/>
+<rect x="196" y="88" width="44" height="44" fill="#EEE6D2"/>
+<rect x="240" y="88" width="44" height="44" fill="#B58863"/>
+<rect x="284" y="88" width="44" height="44" fill="#EEE6D2"/>
+<rect x="328" y="88" width="44" height="44" fill="#B58863"/>
+<text x="10.0" y="159.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">5</text>
+<rect x="20" y="132" width="44" height="44" fill="#B58863"/>
+<rect x="64" y="132" width="44" height="44" fill="#EEE6D2"/>
+<rect x="108" y="132" width="44" height="44" fill="#B58863"/>
+<rect x="152" y="132" width="44" height="44" fill="#EEE6D2"/>
+<rect x="196" y="132" width="44" height="44" fill="#B58863"/>
+<rect x="240" y="132" width="44" height="44" fill="#EEE6D2"/>
+<rect x="284" y="132" width="44" height="44" fill="#B58863"/>
+<rect x="328" y="132" width="44" height="44" fill="#EEE6D2"/>
+<text x="10.0" y="203.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">4</text>
+<rect x="20" y="176" width="44" height="44" fill="#EEE6D2"/>
+<rect x="64" y="176" width="44" height="44" fill="#B58863"/>
+<rect x="108" y="176" width="44" height="44" fill="#EEE6D2"/>
+<rect x="152" y="176" width="44" height="44" fill="#B58863"/>
+<rect x="196" y="176" width="44" height="44" fill="#EEE6D2"/>
+<rect x="240" y="176" width="44" height="44" fill="#B58863"/>
+<rect x="284" y="176" width="44" height="44" fill="#EEE6D2"/>
+<rect x="328" y="176" width="44" height="44" fill="#B58863"/>
+<text x="10.0" y="247.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">3</text>
+<rect x="20" y="220" width="44" height="44" fill="#B58863"/>
+<rect x="64" y="220" width="44" height="44" fill="#EEE6D2"/>
+<rect x="108" y="220" width="44" height="44" fill="#B58863"/>
+<rect x="152" y="220" width="44" height="44" fill="#EEE6D2"/>
+<rect x="196" y="220" width="44" height="44" fill="#B58863"/>
+<rect x="240" y="220" width="44" height="44" fill="#EEE6D2"/>
+<rect x="284" y="220" width="44" height="44" fill="#B58863"/>
+<rect x="328" y="220" width="44" height="44" fill="#EEE6D2"/>
+<text x="10.0" y="291.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">2</text>
+<rect x="20" y="264" width="44" height="44" fill="#EEE6D2"/>
+<rect x="64" y="264" width="44" height="44" fill="#B58863"/>
+<rect x="108" y="264" width="44" height="44" fill="#EEE6D2"/>
+<rect x="152" y="264" width="44" height="44" fill="#B58863"/>
+<rect x="196" y="264" width="44" height="44" fill="#EEE6D2"/>
+<rect x="240" y="264" width="44" height="44" fill="#B58863"/>
+<rect x="284" y="264" width="44" height="44" fill="#EEE6D2"/>
+<rect x="328" y="264" width="44" height="44" fill="#B58863"/>
+<text x="10.0" y="335.0" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">1</text>
+<rect x="20" y="308" width="44" height="44" fill="#B58863"/>
+<rect x="64" y="308" width="44" height="44" fill="#EEE6D2"/>
+<rect x="108" y="308" width="44" height="44" fill="#B58863"/>
+<rect x="152" y="308" width="44" height="44" fill="#EEE6D2"/>
+<rect x="196" y="308" width="44" height="44" fill="#B58863"/>
+<rect x="240" y="308" width="44" height="44" fill="#EEE6D2"/>
+<rect x="284" y="308" width="44" height="44" fill="#B58863"/>
+<rect x="328" y="308" width="44" height="44" fill="#EEE6D2"/>
+<text x="42.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">a</text>
+<text x="86.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">b</text>
+<text x="130.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">c</text>
+<text x="174.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">d</text>
+<text x="218.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">e</text>
+<text x="262.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">f</text>
+<text x="306.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">g</text>
+<text x="350.0" y="367" font-size="13" fill="#6B6B6B" text-anchor="middle" font-family="sans-serif">h</text>
+
+<rect class="hl hl-8" x="21.5" y="1.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<rect class="hl hl-7" x="21.5" y="45.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<rect class="hl hl-6" x="21.5" y="89.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<rect class="hl hl-5" x="21.5" y="133.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<rect class="hl hl-4" x="21.5" y="177.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<rect class="hl hl-3" x="21.5" y="221.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<rect class="hl hl-2" x="21.5" y="265.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<rect class="hl hl-1" x="21.5" y="309.5" width="349" height="41" fill="none" stroke="#C99700" stroke-width="4"/>
+<g class="reveal rank-8">
+<g transform="translate(20 0) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><path d="M11 9 h5 v4 h4.5 v-4 h4 v4 h4.5 v-4 h5 v9 h-23 Z"/><rect x="14" y="18" width="17" height="16"/><rect x="10" y="34" width="25" height="5" rx="1"/></g>
+<g transform="translate(196 0) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><rect x="21" y="5" width="3" height="13"/><rect x="17" y="8" width="11" height="3"/><path d="M13 34 Q11 21 22.5 19 Q34 21 32 34 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(328 0) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><path d="M11 9 h5 v4 h4.5 v-4 h4 v4 h4.5 v-4 h5 v9 h-23 Z"/><rect x="14" y="18" width="17" height="16"/><rect x="10" y="34" width="25" height="5" rx="1"/></g>
+</g>
+<g class="reveal rank-7">
+<g transform="translate(20 44) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(108 44) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(152 44) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(196 44) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="9" cy="12" r="2.6"/><circle cx="16" cy="9" r="2.6"/><circle cx="22.5" cy="8" r="2.6"/><circle cx="29" cy="9" r="2.6"/><circle cx="36" cy="12" r="2.6"/><path d="M9 14 L13 31 H32 L36 14 L29 26 L22.5 11 L16 26 Z"/><rect x="11" y="31" width="23" height="4" rx="1"/><rect x="10" y="35" width="25" height="4" rx="1"/></g>
+<g transform="translate(240 44) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(284 44) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="9" r="3"/><path d="M15 34 Q13.5 23 22.5 12.5 Q31.5 23 30 34 Z"/><rect x="12" y="34" width="21" height="5" rx="1"/><path d="M20 21 L26 27" stroke="#FFFFFF" stroke-width="2"/></g>
+</g>
+<g class="reveal rank-6">
+<g transform="translate(20 88) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="9" r="3"/><path d="M15 34 Q13.5 23 22.5 12.5 Q31.5 23 30 34 Z"/><rect x="12" y="34" width="21" height="5" rx="1"/><path d="M20 21 L26 27" stroke="#FFFFFF" stroke-width="2"/></g>
+<g transform="translate(64 88) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><path d="M14 39 H34 Q33 30 31 24 Q35 21 33 13 Q29 7 21 7 L19 4 L17 8 Q12 12 10 20 L11 24 L15 25 L21 21 Q17 29 14 33 Z"/><rect x="11" y="34" width="24" height="5" rx="1"/></g>
+<g transform="translate(196 88) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(240 88) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><path d="M14 39 H34 Q33 30 31 24 Q35 21 33 13 Q29 7 21 7 L19 4 L17 8 Q12 12 10 20 L11 24 L15 25 L21 21 Q17 29 14 33 Z"/><rect x="11" y="34" width="24" height="5" rx="1"/></g>
+<g transform="translate(284 88) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+</g>
+<g class="reveal rank-5">
+<g transform="translate(152 132) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(196 132) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><path d="M14 39 H34 Q33 30 31 24 Q35 21 33 13 Q29 7 21 7 L19 4 L17 8 Q12 12 10 20 L11 24 L15 25 L21 21 Q17 29 14 33 Z"/><rect x="11" y="34" width="24" height="5" rx="1"/></g>
+</g>
+<g class="reveal rank-4">
+<g transform="translate(64 176) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(196 176) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+</g>
+<g class="reveal rank-3">
+<g transform="translate(108 220) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><path d="M14 39 H34 Q33 30 31 24 Q35 21 33 13 Q29 7 21 7 L19 4 L17 8 Q12 12 10 20 L11 24 L15 25 L21 21 Q17 29 14 33 Z"/><rect x="11" y="34" width="24" height="5" rx="1"/></g>
+<g transform="translate(240 220) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="9" cy="12" r="2.6"/><circle cx="16" cy="9" r="2.6"/><circle cx="22.5" cy="8" r="2.6"/><circle cx="29" cy="9" r="2.6"/><circle cx="36" cy="12" r="2.6"/><path d="M9 14 L13 31 H32 L36 14 L29 26 L22.5 11 L16 26 Z"/><rect x="11" y="31" width="23" height="4" rx="1"/><rect x="10" y="35" width="25" height="4" rx="1"/></g>
+<g transform="translate(328 220) scale(0.9778)" fill="#14213D" stroke="#14213D" stroke-width="1" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+</g>
+<g class="reveal rank-2">
+<g transform="translate(20 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(64 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(108 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(152 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="9" r="3"/><path d="M15 34 Q13.5 23 22.5 12.5 Q31.5 23 30 34 Z"/><rect x="12" y="34" width="21" height="5" rx="1"/><path d="M20 21 L26 27" stroke="#14213D" stroke-width="2"/></g>
+<g transform="translate(196 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="9" r="3"/><path d="M15 34 Q13.5 23 22.5 12.5 Q31.5 23 30 34 Z"/><rect x="12" y="34" width="21" height="5" rx="1"/><path d="M20 21 L26 27" stroke="#14213D" stroke-width="2"/></g>
+<g transform="translate(240 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(284 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(328 264) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><circle cx="22.5" cy="14" r="6"/><path d="M15 35 Q15.5 24 22.5 21.5 Q29.5 24 30 35 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+</g>
+<g class="reveal rank-1">
+<g transform="translate(20 308) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><path d="M11 9 h5 v4 h4.5 v-4 h4 v4 h4.5 v-4 h5 v9 h-23 Z"/><rect x="14" y="18" width="17" height="16"/><rect x="10" y="34" width="25" height="5" rx="1"/></g>
+<g transform="translate(196 308) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><rect x="21" y="5" width="3" height="13"/><rect x="17" y="8" width="11" height="3"/><path d="M13 34 Q11 21 22.5 19 Q34 21 32 34 Z"/><rect x="11" y="34" width="23" height="5" rx="1"/></g>
+<g transform="translate(328 308) scale(0.9778)" fill="#FFFFFF" stroke="#14213D" stroke-width="1.6" stroke-linejoin="round"><path d="M11 9 h5 v4 h4.5 v-4 h4 v4 h4.5 v-4 h5 v9 h-23 Z"/><rect x="14" y="18" width="17" height="16"/><rect x="10" y="34" width="25" height="5" rx="1"/></g>
+</g>
+</svg>
+<!-- /svg:kiwipete-steps -->
+        </figure>
+        <ul>
+            <li>Ranks go top to bottom: 8 first.</li>
+            <li>A letter is a piece. Uppercase is white.</li>
+            <li>A digit is that many empty squares.</li>
+            <li>Every rank adds up to 8.</li>
+        </ul>
+    </div>
+    <aside class="notes">The gold rank is the one to ask about: "Who can tell me what goes on the top row?" Take an answer, then press the arrow to fill it in. Eight presses, one per rank; ask for the reasoning on ranks with digits, like p1ppqpb1. Rank 8: rook, three empty, king, two empty, rook.</aside>
+</section>
+
+<section class="slide boards-slide">
+    <p class="kicker">Part 5 · FEN</p>
+    <h2>Kiwipete: a standard test position</h2>
+    <div class="cols board-cols">
+        <figure>
+            <img src="diagrams/svg/kiwipete.svg" alt="Kiwipete: kings e1 and e8, rooks in the corners, white queen f3, black queen e7, pawns on d5, e4, b4 and h3, among others.">
+        </figure>
+        <div>
+            <table>
+                <tr><th>Depth</th><th>Perft</th></tr>
+                <tr><td>1</td><td>48</td></tr>
+                <tr><td>2</td><td>2,039</td></tr>
+                <tr><td>3</td><td>97,862</td></tr>
+            </table>
+            <p class="reveal gold">Your Kiwipete test will fail until castling and en passant work. When it passes, they do.</p>
+        </div>
+    </div>
+    <aside class="notes">This is the board we just drew. Two of the 48 first moves are castles, so an engine without castling gets 46. Kiwipete is full of castling, en passant, and pins, which is why it's in every engine's test suite. Now we have an objective way to know when M8 works.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 6 of 7</p>
+    <h1>Your M8 work</h1>
+    <aside class="notes">Twenty minutes on your own engine. I'll walk round.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 6 · Your M8 work</p>
+    <h2>In class, in this order</h2>
+    <ol>
+        <li><code>./mvnw test</code>: all 83 tests pass. Commit.</li>
+        <li>Write <code>PerftTest</code> with the handout's eleven counts.</li>
+        <li>Ask your agent for <code>Fen.load</code> and <code>Perft.count</code> (next slide).</li>
+        <li>Run it. Write down the counts you get.</li>
+        <li>Ask your agent where castling rights and en passant should live. Check its answer in the code.</li>
+        <li>Write that choice as your first <code>DECISIONS.md</code> entry.</li>
+    </ol>
+    <aside class="notes">The handout has the counts and the exact signatures the grader calls. Step 4's numbers are item 5 of m8-submission.md. Step 5 is habits 4 and 5 from part 1: start with "Don't change anything", ask for file and line, then open the file.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 6 · Your M8 work</p>
+    <h2>A first request: one change, and the test it must pass</h2>
+    <pre><code>Add engine/Fen.java with public static Game load(String fen), and
+engine/Perft.java with public static long count(Game game, int depth).
+count plays every legal move, counts from there, and undoes the move;
+it must leave the game exactly as it found it.
+
+Read the castling and en passant fields from the FEN, but don't add
+castling or en passant moves yet.
+
+The start-position rows of PerftTest must pass. Do not change or
+delete any test. Run ./mvnw test and show me the result.</code></pre>
+    <aside class="notes">Same shape as Monday's prompt: what to build, what must pass, what it may not touch, and run the tests. Castling comes in its own request after this one, so each diff stays small enough to read. Before you send it, decide where your engine will keep the castling and en passant fields, or ask the agent for options and choose.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 6 · Your M8 work</p>
+    <h2>Where you should be at the end of class</h2>
+    <table>
+        <tr><th>Test</th><th>Expected</th></tr>
+        <tr><td>Your 83 existing tests</td><td>Pass</td></tr>
+        <tr><td>Perft, start position, depths 1–4</td><td>Pass</td></tr>
+        <tr><td>Perft, Kiwipete and position 3</td><td>Fail: castling and en passant aren't in yet</td></tr>
+    </table>
+    <p class="gold">A red test you can trust. Castling and en passant come next.</p>
+    <aside class="notes">If Kiwipete passes already, check that the test really loads Kiwipete. If the start position fails, perft has found a bug in your M7 engine: divide by first move, as the handout shows.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Before the announcements</p>
+    <h2>Three things to take from today</h2>
+    <table>
+        <tr><td><strong>Software engineering</strong></td><td>Changing existing software needs a reliable way to check it still works.</td></tr>
+        <tr><td><strong>Computer science</strong></td><td>Backtracking explores a tree of choices: choose, explore, unchoose.</td></tr>
+        <tr><td><strong>In practice</strong></td><td>Perft uses backtracking to check your engine on millions of move sequences.</td></tr>
+    </table>
+    <aside class="notes">If you write down three sentences from today, these are the three. You'll meet backtracking again in CSC 510, and now you have a practical reason it matters.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 7 of 7</p>
+    <h1>M9 and announcements</h1>
+    <aside class="notes">Ten minutes on the end of the course.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 7 · Announcements</p>
+    <h2>Four changes</h2>
+    <ul>
+        <li><strong>Dropped score.</strong> Your lowest milestone among M0–M8 is dropped, even a zero.</li>
+        <li><strong>Extra credit.</strong> M9's stretch goal earns up to 20% extra on M9.</li>
+        <li><strong>M9 groups of 2–4,</strong> in one shared repository. Each member owns a part.</li>
+        <li><strong>The defense is on demo day,</strong> not at the final exam.</li>
+    </ul>
+    <aside class="notes">If you missed a milestone, that's the one dropped. M9 can't be dropped. On demo day each group has five minutes: a three-minute demo, then I ask each of you one question about the part you own.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 7 · Announcements</p>
+    <h2>The last three classes</h2>
+    <table>
+        <tr><th>Date</th><th>In class</th><th>Due</th></tr>
+        <tr><td>Wed Dec 2</td><td>Today: perft test, M9 groups</td><td>M9 pitch, Thu Dec 3, 11:59 PM</td></tr>
+        <tr><td>Mon Dec 7</td><td>Review for the final; M8 retrospective</td><td>M8, 11:59 PM</td></tr>
+        <tr><td>Wed Dec 9</td><td>Demo day and defenses: 5 minutes per group</td><td></td></tr>
+        <tr><td>Mon Dec 14</td><td>Final exam, 8–10 AM</td><td>M9, 11:59 PM</td></tr>
+    </table>
+    <aside class="notes">Monday's slide said the defense would be at the final; it's on demo day instead. Pitches get a reply from me by Friday.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 7 · Announcements</p>
+    <h2>The final exam: Monday Dec 14, 8–10 AM</h2>
+    <ul>
+        <li>The format is still to be decided.</li>
+        <li>Bring your computer, with its charger.</li>
+        <li>Bring a pencil and an eraser.</li>
+        <li>If we use computers, everyone sits in the front rows.</li>
+    </ul>
+    <aside class="notes">I'll announce the format before the exam. Bring both, whatever it turns out to be. If we use computers, nobody sits at the back: I want to be able to walk round the room.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 7 · M9</p>
+    <h2>Some directions, each with a check</h2>
+    <table>
+        <tr><th>Idea</th><th>How you'd know it works</th></tr>
+        <tr><td>A computer opponent</td><td>Random: every move it plays is legal. Smarter: it finds mate in one</td></tr>
+        <tr><td>Chess960</td><td>Its published perft counts</td></tr>
+        <tr><td>PGN import: replay a famous game</td><td>It ends in the published final position</td></tr>
+        <tr><td>A UCI adapter</td><td>A standard chess program plays a game through it</td></tr>
+        <tr><td>A commentator for illegal moves</td><td>One test per reason: pinned, in check, blocked</td></tr>
+        <tr><td>Draws: repetition, fifty moves</td><td>Known game sequences that end in each</td></tr>
+    </table>
+    <aside class="notes">These are starting points, not a menu; the handout has more. Every idea needs a check you can run on demo day, the way perft checks M8. If you can't say how you'll know it works, the idea isn't ready to pitch.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 7 · M9</p>
+    <h2>The pitch: eight parts, one per group</h2>
+    <ol>
+        <li><strong>Group</strong>, and the part each member owns</li>
+        <li><strong>The idea</strong>, in one sentence</li>
+        <li><strong>Why it's interesting</strong> to you</li>
+        <li><strong>Base goal</strong>: the smallest version you'll demo</li>
+        <li><strong>Stretch goal</strong>: the extra credit</li>
+        <li><strong>How you'll know it works</strong></li>
+        <li><strong>What it breaks</strong> in your engine</li>
+        <li><strong>Risk</strong>, and what you'll show if it happens</li>
+    </ol>
+    <aside class="notes">Part 7 is Monday's question again: what does your engine assume that this idea breaks, and which classes will change? The pitch goes in m9-pitch.md in the group's repository, tagged pitch-m9, by Thursday night.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 7 · M9 · Now, 3 minutes</p>
+    <h2>Form your group</h2>
+    <ul>
+        <li>Two to four people. No group yet? Tell me now.</li>
+        <li>Agree whose engine you start from: the one whose perft is green, if you have a choice.</li>
+        <li>Write the pitch together by Thursday, 11:59 PM.</li>
+    </ul>
+    <aside class="notes">The M9 handout has a worked example pitch for a computer opponent. One pitch per group, in m9-pitch.md in the group's repository, tagged pitch-m9. I'll reply on Canvas by Friday.</aside>
+</section>
+
+<section class="slide">
+    <h2>Before you go</h2>
+    <ul>
+        <li><strong>Tonight:</strong> push your red perft test.</li>
+        <li><strong>Thursday, 11:59 PM:</strong> <code>m9-pitch.md</code> in the group's repository, tagged <code>pitch-m9</code>.</li>
+        <li><strong>Monday:</strong> M8 due. Review for the final.</li>
+    </ul>
+    <aside class="notes">Each member submits the group's repository link on Canvas. Bring questions for the final on Monday.</aside>
+</section>
+
+<section class="slide section">
+    <h1>Next: Monday Dec 7</h1>
+    <h2>Review for the final; M8 retrospective</h2>
+    <aside class="notes">M8 is due Monday at 11:59 PM.</aside>
+</section>
+
+</div>
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

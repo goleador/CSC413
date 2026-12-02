@@ -1,0 +1,8 @@
+import org.junit.platform.launcher.*; import org.junit.platform.launcher.core.*; import org.junit.platform.launcher.listeners.*;
+import static org.junit.platform.engine.discovery.DiscoverySelectors.selectClass;
+public class RunTests { public static void main(String[] a) throws Exception {
+  var req = LauncherDiscoveryRequestBuilder.request().selectors(selectClass(Class.forName("TicTacToeTest"))).build();
+  var l = new SummaryGeneratingListener(); LauncherFactory.create().execute(req, l);
+  var s = l.getSummary(); System.out.println("passed "+s.getTestsSucceededCount()+", failed "+s.getTestsFailedCount());
+  s.getFailures().forEach(f -> System.out.println("  FAIL "+f.getTestIdentifier().getDisplayName()+": "+f.getException().getMessage()));
+}}
