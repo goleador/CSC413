@@ -1,0 +1,95 @@
+#!/bin/sh
+# Session 22 clinic: finding a wrong perft count by dividing.
+#
+#   ./slide       list the demo steps
+#   ./slide 1     the totals, depth 1 to 7: correct against broken
+#   ./slide 2     divide at depth 7, side by side
+#   ./slide 3     divide again, one level at a time, down to one position
+#   ./slide 4     the position, and the move lists from both versions
+#   ./slide reset put the correct TicTacToe.java back
+#
+# "correct" plays the part of Stockfish: a version you trust. "broken" is
+# yours. TicTacToe.java in this folder is the correct one.
+cd "$(dirname "$0")"
+S=steps
+OUT=$(mktemp -d)
+mkdir -p "$OUT/correct" "$OUT/broken"
+cp $S/correct-TicTacToe.java.txt "$OUT/correct/TicTacToe.java"
+cp $S/broken-TicTacToe.java.txt "$OUT/broken/TicTacToe.java"
+javac -d "$OUT/correct" "$OUT/correct/TicTacToe.java" || exit 1
+javac -d "$OUT/broken" "$OUT/broken/TicTacToe.java" || exit 1
+
+banner() {
+  printf '\n\033[1;30;43m  STEP %s  \033[0m \033[1m%s\033[0m\n\n' "$1" "$2"
+}
+say() { printf '  %s\n' "$@"; }
+
+# Runs both versions with the same arguments and prints them side by side,
+# marking every line that differs.
+compare() {
+  java -cp "$OUT/correct" TicTacToe "$@" > "$OUT/a"
+  java -cp "$OUT/broken" TicTacToe "$@" > "$OUT/b"
+  printf '  %-18s %-18s\n' "correct" "broken"
+  paste "$OUT/a" "$OUT/b" | awk -F'\t' '{
+    mark = ($1 != $2) ? "  <-- differs" : ""
+    printf "  %-18s %-18s%s\n", $1, $2, mark }'
+}
+
+# The first move whose count differs, or nothing.
+first_difference() {
+  java -cp "$OUT/correct" TicTacToe "$@" > "$OUT/a"
+  java -cp "$OUT/broken" TicTacToe "$@" > "$OUT/b"
+  paste "$OUT/a" "$OUT/b" | awk -F'\t' '$1 != $2 && $1 !~ /total/ {
+    split($1, parts, ":"); print parts[1]; exit }'
+}
+
+case "$1" in
+  1)
+    banner 1 "The totals: correct against broken"
+    for d in 1 2 3 4 5 6 7; do
+      c=$(java -cp "$OUT/correct" TicTacToe $d | tail -1 | sed 's/total: //')
+      b=$(java -cp "$OUT/broken" TicTacToe $d | tail -1 | sed 's/total: //')
+      m=""; [ "$c" != "$b" ] && m="  <-- differs"
+      printf '  depth %d: %-10s %-10s%s\n' $d "$c" "$b" "$m"
+    done
+    echo ;;
+  2)
+    banner 2 "Divide at depth 7"
+    compare 7
+    echo ;;
+  3)
+    banner 3 "Divide again, one level down each time"
+    moves=""
+    d=7
+    while [ $d -ge 2 ]; do
+      m=$(first_difference $d $moves)
+      [ -z "$m" ] && break
+      say "depth $d after [${moves# }]: first move that differs is $m"
+      moves="$moves $m"
+      d=$((d - 1))
+    done
+    say ""
+    say "One position left: after the moves [${moves# }], at depth 1."
+    echo ;;
+  4)
+    banner 4 "The position after 0 2 3 4 7 6"
+    say "X played 0, 3, 7. O played 2, 4, 6."
+    echo
+    printf '  X . O\n  X O .\n  O X .\n\n'
+    compare 1 0 2 3 4 7 6
+    echo
+    say "Ask: who has won? Which method decides that the game is over?"
+    echo ;;
+  reset)
+    cp $S/correct-TicTacToe.java.txt TicTacToe.java
+    say "TicTacToe.java is the correct version again."
+    echo ;;
+  *)
+    printf '\n  \033[1mDemo steps\033[0m (run from this folder)\n\n'
+    say "./slide 1     totals, depth 1 to 7          equal to depth 6; 148,176 vs 148,392 at 7"
+    say "./slide 2     divide at depth 7             six first moves differ"
+    say "./slide 3     divide down, level by level   0, 2, 3, 4, 7, 6"
+    say "./slide 4     the last position             correct: 0 moves; broken: 1, 5, 8"
+    echo ;;
+esac
+rm -rf "$OUT"

@@ -1,0 +1,38 @@
+/* Session 22 (from session 21): code slides, side-by-side columns, output blocks, wide tables. */
+
+.slide.code pre { font-size: 0.68em; }
+.slide.code pre code { line-height: 1.4; }
+.slide.code.dense pre { font-size: 0.56em; }
+.slide.code .cols {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: center;
+}
+.slide.code .cols pre { font-size: 0.6em; }
+
+/* Two blocks side by side, equal width. */
+.slide .cols.halves { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.slide.code .cols.halves pre { font-size: 0.54em; }
+
+.slide pre.output { font-size: 0.62em; }
+.slide pre.output code { line-height: 1.35; }
+.slide .cols h3 { font-size: 0.8em; margin: 0 0 0.4em; }
+
+.slide.wide table { max-width: none; }
+.slide.wide.small table { font-size: 0.78em; }
+
+/* A FEN string on one line, full width. */
+.slide pre.fen { font-size: 0.95em; white-space: pre; overflow-x: auto; }
+
+/* A question slide's numbered parts, a little smaller. */
+.slide ol.parts { font-size: 0.9em; }
+
+@media screen and (max-width: 760px) {
+    html, body { overflow-y: auto; }
+}
+
+/* A diagram drawn as inline SVG, as large as the slide allows. */
+.slide figure { margin: 0; text-align: center; }
+.slide figure.wide-figure svg { display: block; width: 100%; max-width: 48em; max-height: 60vh; height: auto; margin: 0 auto; }
+
+/* A reveal inside a table row or list item keeps its place while hidden. */
+.slide td.reveal, .slide span.reveal { transform: none; }

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSC 413 — Session 22: Review for the final, and the M8 clinic</title>
+<link rel="stylesheet" href="../../assets/slides.css">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+<div class="deck-label">CSC 413 · Session 22</div>
+<div class="deck">
+
+<section class="slide title">
+    <p class="kicker">CSC 413 · Week 16 · Monday Dec 7</p>
+    <h1>Review for the final, and the M8 clinic</h1>
+    <h3>Name the idea, and say why it fits</h3>
+    <p class="muted">San Francisco State University</p>
+    <aside class="notes">No new material today. We get ready for three things: M8 tonight, demo day on Wednesday, and the final next Monday. The final shows you small examples you haven't seen, and asks you to name the idea and say why it fits, so that's what we practise.</aside>
+</section>
+
+<section class="slide">
+    <h2>Here's what we'll cover</h2>
+    <ol>
+        <li><strong>The final exam</strong>: when, where, and what it looks like</li>
+        <li><strong>The topics</strong>: sessions 3 to 21 on a few slides</li>
+        <li><strong>Practice</strong>: thirteen problems on your engine</li>
+        <li><strong>The M8 clinic</strong>: when your perft count is wrong, divide</li>
+        <li><strong>Wednesday</strong>: demo day</li>
+    </ol>
+    <aside class="notes">Everything today is in the session 22 notes, answers included, so you don't need to copy the slides. What you do need is to write your own answer to each problem before I show mine.</aside>
+</section>
+
+<section class="slide">
+    <h2>Three deadlines</h2>
+    <table>
+        <tr><th>When</th><th>What</th></tr>
+        <tr><td><strong>Tonight, 11:59 PM</strong></td><td>M8 is due</td></tr>
+        <tr><td><strong>Wednesday, in class</strong></td><td>M9 demo day and defenses</td></tr>
+        <tr><td><strong>Mon Dec 14, 8:00–10:00 AM</strong></td><td>The final exam</td></tr>
+        <tr><td><strong>Mon Dec 14, 11:59 PM</strong></td><td>M9 is due</td></tr>
+    </table>
+    <aside class="notes">Friday is the last day of classes, but we have no class then. After Wednesday, the next time we meet is the final.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 1 of 5</p>
+    <h1>The final exam</h1>
+    <aside class="notes">First the logistics, so nobody is surprised next Monday.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 1 · The final</p>
+    <h2>Monday December 14, 8:00–10:00 AM, Thornton 210</h2>
+    <ul>
+        <li>A <strong>Canvas quiz</strong>, like the midterm, on your own computer.</li>
+        <li><strong>Bring</strong> your computer, its charger, a pencil and an eraser.</li>
+        <li><strong>Sit in the front rows</strong>, so I can walk round the room.</li>
+        <li><strong>Closed resource</strong>: the quiz is the only thing open. No notes, no phone, no AI tools.</li>
+    </ul>
+    <p class="reveal gold">DPRC letter not sent yet? Send it today.</p>
+    <aside class="notes">It's two hours, not seventy-five minutes like the midterm. Charge your laptop the night before and bring the charger anyway. If you have DPRC accommodations and I don't have your letter, I need it today to arrange the room.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 1 · The final</p>
+    <h2>What it looks like</h2>
+    <table>
+        <tr><th>Questions</th><th>Format</th><th>Points</th></tr>
+        <tr><td>1–20</td><td>Short questions, mostly dropdowns; a few take two or three sentences</td><td>3 each, 60</td></tr>
+        <tr><td>21</td><td>Write a small class: material before the midterm</td><td>20</td></tr>
+        <tr><td>22</td><td>Write a small class: material after the midterm</td><td>20</td></tr>
+    </table>
+    <p>Budget about <strong>60 minutes</strong> for 1–20 and <strong>50</strong> for the code, leaving 10 to check.</p>
+    <aside class="notes">The dropdowns are the same kind as the midterm: choose the relationship, the pattern, the role, the test case. The Tab key leaves the answer box, so indent with spaces or not at all; indentation isn't graded.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 1 · The final</p>
+    <h2>What it covers</h2>
+    <ul>
+        <li><strong>Everything from session 3 to session 21.</strong></li>
+        <li>About <strong>60%</strong> after the midterm (sessions 14–21), <strong>40%</strong> before it.</li>
+            </ul>
+    <p class="reveal gold">Study by answering on paper first, then checking. When a question asks why, give the consequence.</p>
+    <aside class="notes">For sessions 3 to 12, go back to the midterm study guide and its coding bank; your midterm feedback says which topics to start with. For 14 to 21, today's notes are the study guide.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 2 of 5</p>
+    <h1>The topics</h1>
+    <aside class="notes">One slide for everything before the midterm, then one per session after it. For each, the idea a question can test.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Sessions 3–12</p>
+    <h2>Before the midterm</h2>
+    <ul>
+        <li><strong>Modeling:</strong> value, identity, closed set; <code>record</code>, <code>class</code>, <code>enum</code>; <code>equals</code> and <code>hashCode</code></li>
+        <li><strong>Inheritance:</strong> abstract classes, overriding, dynamic dispatch, interface or abstract class</li>
+        <li><strong>Collections and exceptions:</strong> <code>List</code>, <code>Set</code>, <code>Map</code>, <code>Deque</code>; saying no</li>
+        <li><strong>Design quality:</strong> cohesion, coupling, SOLID</li>
+        <li><strong>Refactoring</strong> and <strong>information hiding</strong></li>
+    </ul>
+    <p class="muted">The midterm study guide covers these in full.</p>
+    <aside class="notes">This is the 40%. The midterm study guide has practice for every line here, and question 21 is drawn from the same kind of class as the midterm's coding question.</aside>
+</section>
+
+<section class="slide wide small">
+    <p class="kicker">Part 2 · Session 14</p>
+    <h2>UML: six relationships</h2>
+    <table>
+        <tr><th>Relationship</th><th>Line</th><th>In the code</th></tr>
+        <tr><td>dependency</td><td>dashed, open arrow</td><td>a parameter, a local variable, a static call</td></tr>
+        <tr><td>association</td><td>solid, open arrow</td><td>a field</td></tr>
+        <tr><td>aggregation</td><td>hollow diamond at the whole</td><td>a field holding parts that also live elsewhere</td></tr>
+        <tr><td>composition</td><td>filled diamond at the whole</td><td>a field holding a part only the whole uses</td></tr>
+        <tr><td>inheritance</td><td>hollow triangle at the parent</td><td><code>extends</code></td></tr>
+        <tr><td>realization</td><td>dashed, hollow triangle at the interface</td><td><code>implements</code></td></tr>
+    </table>
+    <aside class="notes">Two questions choose among the first four. If B changes, does A have to change? Then there's an arrow. How long does A hold on to B: only during a call, or in a field, and is B a part that lives elsewhere too?</aside>
+</section>
+
+<section class="slide wide small">
+    <p class="kicker">Part 2 · Session 14</p>
+    <h2>UML: each relationship in one line</h2>
+    <table>
+        <tr><th>Relationship</th><th>In one line</th><th>Example</th></tr>
+        <tr><td>dependency</td><td>“I use you for a moment.”</td><td><code>MoveGenerator</code> reads the board it’s handed and keeps nothing.</td></tr>
+        <tr><td>association</td><td>“I know about you.”</td><td>The controller keeps a reference to the view.</td></tr>
+        <tr><td>aggregation</td><td>“I hold you, but you live on without me.”</td><td>The board holds pieces; a captured piece lives on in <code>Move.captured</code>.</td></tr>
+        <tr><td>composition</td><td>“I own you; no one else touches you.”</td><td><code>Game</code> owns its board; only <code>Game</code> changes it.</td></tr>
+        <tr><td>inheritance</td><td>“I am a kind of you.”</td><td>A <code>Rook</code> is a <code>Piece</code>.</td></tr>
+        <tr><td>realization</td><td>“I keep your promise.”</td><td><code>SwingView</code> implements <code>BoardView</code>.</td></tr>
+    </table>
+    <aside class="notes">Read each line as the first class talking to the second. When you're stuck on a diagram question, say the sentence out loud and see which one is true of the code.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Session 14</p>
+    <h2>UML: sequence diagrams</h2>
+    <ul>
+        <li>One run of one method. Time runs down the page.</li>
+        <li>A call is a solid arrow; a return is dashed.</li>
+        <li><code>loop</code> repeats, <code>alt</code> chooses one branch, <code>opt</code> runs or doesn't.</li>
+    </ul>
+    <p class="reveal gold">Read the method top to bottom, and the diagram follows it.</p>
+    <aside class="notes">A class diagram is true at every moment; a sequence diagram is one call, followed through the objects it touches. The condition of an alt or opt goes in square brackets.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">Part 2 · Session 15</p>
+    <h2>Design patterns: know the problem each one solves</h2>
+    <table>
+        <tr><th>Pattern</th><th>The problem</th></tr>
+        <tr><td><strong>Command</strong></td><td>A request you want to store, undo, or replay. Make it an object that records what it needs to reverse itself.</td></tr>
+        <tr><td><strong>State</strong></td><td>Behaviour that depends on a mode, with a <code>switch</code> in every method. Make each mode a class behind one interface.</td></tr>
+        <tr><td>Factory, Facade, Decorator</td><td>Creating in one place; one simple entry; adding behaviour without changing the class</td></tr>
+    </table>
+    <aside class="notes">The final asks most about Command and State. For Command, remember Move.captured: a command records what it destroys when it's created, because afterwards nothing else knows.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Session 16</p>
+    <h2>MVC: three roles and one rule</h2>
+    <ul>
+        <li><strong>Model:</strong> a rule, or the state the rules work on.</li>
+        <li><strong>View:</strong> what the user sees, or how they type or click.</li>
+        <li><strong>Controller:</strong> takes a request, runs the rule, tells the view.</li>
+    </ul>
+    <p class="reveal gold">The model knows nothing about the view. The view reads the model and never changes it.</p>
+    <aside class="notes">And the controller holds the view as an interface. Three tests show the split is right: the model runs with no screen, a new view changes nothing else, and a rule changes in one place.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Session 17</p>
+    <h2>Working with a coding agent</h2>
+    <ul>
+        <li>Write the rules in a file the agent reads: do, don't, check your work, stop and ask.</li>
+        <li>Review the diff: which files changed, and does any break a rule?</li>
+        <li>Run the program. Passing tests don't test a window.</li>
+    </ul>
+    <aside class="notes">"Stop and ask" is the line that matters most: an agent that can't do the job within the rules should say so instead of editing the model. You own what you keep.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Session 18</p>
+    <h2>Debugging: five steps, in order</h2>
+    <ol>
+        <li><strong>Reproduce it</strong>, every time.</li>
+        <li><strong>Read the evidence</strong>: the message, the trace, the wrong value.</li>
+        <li><strong>Make one guess</strong> you could prove wrong.</li>
+        <li><strong>Test the guess</strong> by looking. Change nothing yet.</li>
+        <li><strong>Fix it, and keep a test.</strong></li>
+    </ol>
+    <p class="reveal gold">In a trace, open the first frame in your own code. With <code>Caused by</code>, read the last one first.</p>
+    <aside class="notes">Most lost time comes from skipping step 4: changing code on a hunch, running again, changing something else. And a trace says where the program failed; the mistake may be a few lines earlier.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Session 19</p>
+    <h2>Unit testing: choosing the cases</h2>
+    <ul>
+        <li><strong>Partitions:</strong> groups the specification treats the same way. One test each.</li>
+        <li><strong>Boundaries:</strong> test both sides of every one.</li>
+        <li>Expected values come from the <strong>specification</strong>, not from running the code.</li>
+        <li><strong>Coverage</strong> shows what no test ran, not that the rest is right.</li>
+    </ul>
+    <aside class="notes">One behaviour per test, so a failure tells you exactly what broke. And a test oracle is any independent source of the right answer: a specification, a simpler version you trust, or published results.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Session 20</p>
+    <h2>Maintenance: find the assumption before you change code</h2>
+    <table>
+        <tr><th>Ask</th></tr>
+        <tr><td>What must the new feature know?</td></tr>
+        <tr><td>What does the object remember? (its fields)</td></tr>
+        <tr><td>What is each method given? (its parameters)</td></tr>
+    </table>
+    <p class="reveal gold">If the answer isn't in the fields or the parameters, the change is bigger than one method.</p>
+    <aside class="notes">Then change it safely: keep the old tests, write the new test and watch it fail, say what the gap is, run every test, read the diff. Playlist remembered where it was, not where it had been; so does a board.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 2 · Session 21</p>
+    <h2>Perft and FEN</h2>
+    <ul>
+        <li><strong>Backtracking:</strong> choose, explore, unchoose.</li>
+        <li><strong>Perft</strong> counts every sequence of <em>d</em> moves. It tests generate, play, and undo.</li>
+        <li>A wrong count proves a bug; a right count is evidence, not proof.</li>
+        <li><strong>FEN:</strong> pieces, side to move, castling rights, en passant square, two counters.</li>
+    </ul>
+    <aside class="notes">The FEN fields after the board are history the board alone doesn't hold. That's why your M8 engine had to start remembering things.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 3 of 5</p>
+    <h1>Practice on your engine</h1>
+    <h2>Write your answer before it appears</h2>
+    <aside class="notes">Thirteen problems, all on the engine you built. Each one starts with a slide that reminds you of the code it's about. Where a problem has several parts, each answer appears right after its part. Write yours down first; I'll ask someone before I show it.</aside>
+</section>
+
+<!-- P1 -->
+<section class="slide code">
+    <p class="kicker">P1 · Session 14 · Context</p>
+    <h2>Fields and calls in your engine</h2>
+    <pre><code>public final class Game {
+    private final Board board;                 // only Game changes it
+    public GameStatus status() { ... }       // asks a static method of MoveGenerator
+}
+
+public final class Board {
+    private final Piece[][] squares;           // a captured piece lives on in Move.captured
+}
+
+public final class GameController {
+    private final Game game;
+    private final BoardView view;
+}
+
+public final class ConsoleView implements BoardView { ... }
+public final class Knight extends Piece { ... }</code></pre>
+    <aside class="notes">These are the fields and calls from your own engine, M1 to M6. Read the comments: they decide two of the answers. Session 14 drew most of these arrows; this is a check of whether you remember why.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P1 · Session 14</p>
+    <h2>Which UML relationship?</h2>
+    <p class="muted">Choose from: dependency · association · aggregation · composition · inheritance · realization</p>
+    <table>
+        <tr><th>From → to</th><th>Answer</th></tr>
+        <tr><td><code>Game</code> → <code>Board</code></td><td class="reveal"><strong>composition</strong>: a part only <code>Game</code> changes</td></tr>
+        <tr class="reveal"><td><code>Game</code> → <code>MoveGenerator</code></td><td class="reveal"><strong>dependency</strong>: a static call, nothing kept</td></tr>
+        <tr class="reveal"><td><code>Board</code> → <code>Piece</code></td><td class="reveal"><strong>aggregation</strong>: pieces outlive their square</td></tr>
+        <tr class="reveal"><td><code>GameController</code> → <code>BoardView</code></td><td class="reveal"><strong>association</strong>: a field</td></tr>
+        <tr class="reveal"><td><code>ConsoleView</code> → <code>BoardView</code></td><td class="reveal"><strong>realization</strong>: <code>implements</code></td></tr>
+        <tr class="reveal"><td><code>Knight</code> → <code>Piece</code></td><td class="reveal"><strong>inheritance</strong>: <code>extends</code></td></tr>
+    </table>
+    <aside class="notes">One pair at a time: say your answer, then I show mine. The hard one is Board to Piece. A captured piece leaves the board but still exists in Move.captured, and undo puts that same object back, so it's aggregation, not composition.</aside>
+</section>
+
+<!-- P2 -->
+<section class="slide">
+    <p class="kicker">P2 · Session 14 · Context</p>
+    <h2>What <code>undoLastMove()</code> does (M3 handout)</h2>
+    <ul>
+        <li>Empty history: return <code>Optional.empty()</code>.</li>
+        <li>Otherwise remove the last move from <code>history</code>,</li>
+        <li>call <code>board.undo(move)</code>,</li>
+        <li>flip <code>sideToMove</code> back, and return <code>Optional.of(move)</code>.</li>
+    </ul>
+    <aside class="notes">This is the M3 handout's description, word for word, of a method you wrote in September. Next slide: turn it into a sequence diagram, the way session 14 drew play.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">P2 · Session 14</p>
+    <h2>Draw the sequence diagram for <code>undoLastMove()</code></h2>
+    <ol class="parts">
+        <li>Lifelines: caller, <code>Game</code>, <code>Board</code>. List the messages in order.</li>
+        <li>Which fragment does the empty-history check become: <code>loop</code>, <code>alt</code>, or <code>opt</code>?</li>
+        <li>What goes in its square brackets?</li>
+    </ol>
+    <aside class="notes">Sketch it on paper: three boxes across the top, dashed lines down, arrows in order. A minute, then the drawing.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">P2 · Answer</p>
+    <h2><code>undoLastMove()</code> as a sequence diagram</h2>
+    <figure class="wide-figure">
+<!-- svg:undo -->
+<svg class="uml" viewBox="0 0 860 446" role="img" aria-label="Sequence diagram of Game.undoLastMove" style="font-family:ui-monospace, Menlo, Consolas, monospace;font-size:15px;fill:var(--slide-text);" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="undo-open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M1,1 L11,6 L1,11" fill="none" stroke="var(--slide-text)" stroke-width="1.6"/></marker>
+  <marker id="undo-filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M1,1 L11,6 L1,11 z" fill="var(--slide-text)"/></marker>
+  <marker id="undo-triangle" viewBox="0 0 18 18" refX="17" refY="9" markerWidth="18" markerHeight="18" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M1,1 L17,9 L1,17 z" fill="var(--slide-bg)" stroke="var(--slide-text)" stroke-width="1.6"/></marker>
+  <marker id="undo-hollowdiamond" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M1,7 L12,1 L23,7 L12,13 z" fill="var(--slide-bg)" stroke="var(--slide-text)" stroke-width="1.6"/></marker>
+  <marker id="undo-filleddiamond" viewBox="0 0 24 14" refX="23" refY="7" markerWidth="24" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M1,7 L12,1 L23,7 L12,13 z" fill="var(--slide-text)" stroke="var(--slide-text)" stroke-width="1.6"/></marker>
+</defs>
+<rect x="53.0" y="20.0" width="74.0" height="37.0" rx="3" fill="var(--code-bg)" stroke="var(--slide-text)" stroke-width="1.6"/>
+<text x="90.0" y="45.0" text-anchor="middle" style="font-weight:700">caller</text>
+<line x1="90.0" y1="57.0" x2="90.0" y2="436.3" stroke="var(--slide-muted)" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="402.0" y="20.0" width="56.0" height="37.0" rx="3" fill="var(--code-bg)" stroke="var(--slide-text)" stroke-width="1.6"/>
+<text x="430.0" y="45.0" text-anchor="middle" style="font-weight:700">Game</text>
+<line x1="430.0" y1="57.0" x2="430.0" y2="436.3" stroke="var(--slide-muted)" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="737.5" y="20.0" width="65.0" height="37.0" rx="3" fill="var(--code-bg)" stroke="var(--slide-text)" stroke-width="1.6"/>
+<text x="770.0" y="45.0" text-anchor="middle" style="font-weight:700">Board</text>
+<line x1="770.0" y1="57.0" x2="770.0" y2="436.3" stroke="var(--slide-muted)" stroke-width="1.2" stroke-dasharray="4 4"/>
+<rect x="424.0" y="117.4" width="12" height="295.8" fill="var(--slide-bg)" stroke="var(--slide-text)" stroke-width="1.4"/>
+<rect x="20.0" y="124.0" width="820.0" height="278.4" fill="none" stroke="var(--sfsu-gold)" stroke-width="1.8"/>
+<path d="M20.0,147.9 L65.0,147.9 L73.0,137.0 L73.0,124.0" fill="none" stroke="var(--sfsu-gold)" stroke-width="1.8"/>
+<text x="26.0" y="141.3" style="font-weight:700">alt</text>
+<text x="83.0" y="141.3" style="paint-order:stroke;stroke:var(--slide-bg);stroke-width:6px;stroke-linejoin:round;fill:var(--slide-muted)">[history is empty]</text>
+<line x1="20.0" y1="202.2" x2="840.0" y2="202.2" stroke="var(--sfsu-gold)" stroke-width="1.4" stroke-dasharray="7 5"/>
+<text x="26.0" y="220.7" style="fill:var(--slide-muted)">[else]</text>
+<text x="260.0" y="86.5" text-anchor="middle" style="paint-order:stroke;stroke:var(--slide-bg);stroke-width:6px;stroke-linejoin:round;">undoLastMove()</text>
+<line x1="96.0" y1="93.5" x2="424.0" y2="93.5" stroke="var(--slide-text)" stroke-width="1.6" marker-end="url(#undo-filled)"/>
+<text x="260.0" y="164.8" text-anchor="middle" style="paint-order:stroke;stroke:var(--slide-bg);stroke-width:6px;stroke-linejoin:round;">return Optional.empty()</text>
+<line x1="424.0" y1="171.8" x2="96.0" y2="171.8" stroke="var(--slide-text)" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#undo-open)"/>
+<text x="480.0" y="244.7" style="paint-order:stroke;stroke:var(--slide-bg);stroke-width:6px;stroke-linejoin:round;">move = history.remove(last)</text>
+<path d="M436.0,226.7 L470.0,226.7 L470.0,246.7 L438.0,246.7" fill="none" stroke="var(--slide-text)" stroke-width="1.6" marker-end="url(#undo-filled)"/>
+<text x="600.0" y="280.1" text-anchor="middle" style="paint-order:stroke;stroke:var(--slide-bg);stroke-width:6px;stroke-linejoin:round;">undo(move)</text>
+<line x1="436.0" y1="287.1" x2="764.0" y2="287.1" stroke="var(--slide-text)" stroke-width="1.6" marker-end="url(#undo-filled)"/>
+<text x="480.0" y="331.7" style="paint-order:stroke;stroke:var(--slide-bg);stroke-width:6px;stroke-linejoin:round;">sideToMove = sideToMove.opposite()</text>
+<path d="M436.0,313.7 L470.0,313.7 L470.0,333.7 L438.0,333.7" fill="none" stroke="var(--slide-text)" stroke-width="1.6" marker-end="url(#undo-filled)"/>
+<text x="260.0" y="367.1" text-anchor="middle" style="paint-order:stroke;stroke:var(--slide-bg);stroke-width:6px;stroke-linejoin:round;">return Optional.of(move)</text>
+<line x1="424.0" y1="374.1" x2="96.0" y2="374.1" stroke="var(--slide-text)" stroke-width="1.6" stroke-dasharray="7 5" marker-end="url(#undo-open)"/>
+</svg>
+<!-- /svg:undo -->
+    </figure>
+    <aside class="notes">It's alt, because the method takes one of two paths, like play in session 14. The removal and the flip are calls from Game to itself. Only one message goes to Board: undo.</aside>
+</section>
+
+<!-- P3 -->
+<section class="slide wide">
+    <p class="kicker">P3 · Session 15 · Context</p>
+    <h2>Design patterns: the problem each one solves</h2>
+    <table>
+        <tr><th>Pattern</th><th>The problem</th></tr>
+        <tr><td><strong>Command</strong></td><td>a request you want to store, undo, or replay</td></tr>
+        <tr><td><strong>State</strong></td><td>behaviour that depends on a mode, with a <code>switch</code> in every method</td></tr>
+        <tr><td><strong>Factory</strong></td><td>creating objects needs a decision you want in one place</td></tr>
+        <tr><td><strong>Facade</strong></td><td>callers need one simple entry to a complicated subsystem</td></tr>
+    </table>
+    <aside class="notes">This is a design pattern question. The final will describe a situation and ask which pattern it is, or whether no pattern is needed at all. Your engine already uses three of these four.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P3 · Session 15</p>
+    <h2>Which design pattern is this?</h2>
+    <p class="muted">Choose from: Command · State · Factory · Facade · no pattern</p>
+    <table>
+        <tr><th>In the engine</th><th>Pattern</th></tr>
+        <tr><td><code>undoLastMove</code> works because every <code>Move</code> records what it captured</td><td class="reveal"><strong>Command</strong></td></tr>
+        <tr class="reveal"><td><code>PieceFactory.create(type, color)</code> picks the subclass</td><td class="reveal"><strong>Factory</strong></td></tr>
+        <tr class="reveal"><td>The controller talks to <code>Game</code>, never to <code>Board</code> or <code>MoveGenerator</code></td><td class="reveal"><strong>Facade</strong></td></tr>
+        <tr class="reveal"><td>A new controller has a <code>switch</code> on "playing / promoting / game over" in every method</td><td class="reveal"><strong>State</strong></td></tr>
+        <tr class="reveal"><td><code>Main</code> prints a welcome line once</td><td class="reveal"><strong>no pattern</strong>: a method call</td></tr>
+    </table>
+    <aside class="notes">One row at a time. The last one matters: a pattern has a cost, and if nothing needs storing, undoing, or swapping, a plain method call is the right design.</aside>
+</section>
+
+<!-- P4 -->
+<section class="slide code">
+    <p class="kicker">P4 · Sessions 15 and 21 · Context</p>
+    <h2>A <code>Move</code> is a command: it must record what it destroys</h2>
+    <pre><code>public record Move(Position from, Position to, Piece moved,
+                   Piece captured, PieceType promotesTo) { }</code></pre>
+    <ul>
+        <li><code>Board.undo(move)</code> puts <code>moved</code> back on <code>from</code>, and <code>captured</code> (or null) back on <code>to</code>.</li>
+        <li>After the move, nothing else remembers what was there.</li>
+    </ul>
+    <aside class="notes">Your M3 Move. After Bxf7, the pawn that stood on f7 exists only in captured. Next slide: for five kinds of move, what does undo have to put back? This is session 21's table; M8 made it real.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P4 · Sessions 15 and 21</p>
+    <h2>What must undo put back?</h2>
+    <table>
+        <tr><th>Move</th><th>Undo must put back</th></tr>
+        <tr><td><code>e2e4</code>, a quiet move</td><td class="reveal">the pawn on e2, an empty e4, and the side to move</td></tr>
+        <tr class="reveal"><td><code>Bxf7</code>, a capture</td><td class="reveal">also the captured pawn, on f7</td></tr>
+        <tr class="reveal"><td><code>e7e8</code> promoting to a queen</td><td class="reveal">the <strong>pawn</strong> on e7, not the queen</td></tr>
+        <tr class="reveal"><td>White castles kingside</td><td class="reveal">the king <strong>and</strong> the rook, and the castling rights as they were</td></tr>
+        <tr class="reveal"><td><code>e5xd6</code> en passant</td><td class="reveal">the black pawn on <strong>d5</strong>, not on d6, and the en passant square</td></tr>
+    </table>
+    <aside class="notes">Every row is the same rule: a command records what it destroys at the moment it's made. The last two are why M8 had to change Move, Board, or Game: the board alone can't tell you the castling rights or the en passant square.</aside>
+</section>
+
+<!-- P5 -->
+<section class="slide">
+    <p class="kicker">P5 · Session 16 · Context</p>
+    <h2>MVC in your engine</h2>
+    <ul>
+        <li><strong>Model:</strong> <code>Game</code>, <code>Board</code>, the pieces. The rules and their state.</li>
+        <li><strong>View:</strong> <code>ConsoleView</code>, your M7 <code>SwingView</code>. What the player sees and clicks.</li>
+        <li><strong>Controller:</strong> <code>GameController</code>. Takes an action, runs the rule, tells the view.</li>
+    </ul>
+    <p class="gold">The model knows nothing about the view. The view reads the model and never changes it.</p>
+    <aside class="notes">Next slide: six lines of code, each from one of these classes. For each, which role is the line doing, and is it in the right class? A line that does a view's job inside the model breaks the rule.</aside>
+</section>
+
+<section class="slide wide small">
+    <p class="kicker">P5 · Session 16</p>
+    <h2>Which role is this line, and is it in the right class?</h2>
+    <p class="muted">Choose: model · view · controller, and OK · breaks the rule</p>
+    <table>
+        <tr><th>In</th><th>Line</th><th>Answer</th></tr>
+        <tr><td><code>Knight</code></td><td><code>pseudoLegalMoves(board, from)</code></td><td class="reveal">model, OK</td></tr>
+        <tr class="reveal"><td><code>Game</code></td><td><code>System.out.println("Check!");</code></td><td class="reveal">view, <strong>breaks</strong>: the model knows the screen</td></tr>
+        <tr class="reveal"><td><code>SwingView</code></td><td><code>game.play(move);</code></td><td class="reveal">controller's job, <strong>breaks</strong>: the view changes the model</td></tr>
+        <tr class="reveal"><td><code>SwingView</code></td><td><code>for (Move m : game.legalMoves()) ...</code> to highlight targets</td><td class="reveal">view, OK: reading is allowed</td></tr>
+        <tr class="reveal"><td><code>GameController</code></td><td><code>private final ConsoleView view;</code></td><td class="reveal">controller, <strong>breaks</strong>: tied to one view</td></tr>
+        <tr class="reveal"><td><code>GameController</code></td><td><code>view.showMessage("Nothing to undo.");</code></td><td class="reveal">controller, OK</td></tr>
+    </table>
+    <aside class="notes">One line at a time. For the ConsoleView field: the controller should hold the BoardView interface, so the Swing view can plug in without changing it. That's dependency inversion from session 10.</aside>
+</section>
+
+<!-- P6 -->
+<section class="slide code">
+    <p class="kicker">P6 · Session 17 · Context</p>
+    <h2>M7: the agent's instructions</h2>
+    <pre><code>## Don't
+- Don't change anything in `model/`, `engine/`, or `factory/`.
+- Don't call `game.play` or anything that changes the game.
+
+## Check your work
+- `./mvnw test` passes, with no test changed or deleted.
+- `git diff --stat` lists only new files under `view/` and `Main.java`.
+
+## Stop and ask
+If you think a file under "Don't" has to change, stop and explain why.</code></pre>
+    <aside class="notes">An excerpt of the AGENTS.md from session 17, the one you gave your agent for M7. Next slide: an agent's report and its diff. Check it against these rules.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">P6 · Session 17</p>
+    <h2>Review the agent's work</h2>
+    <p>Report: "Added a Swing view. It compiles, and all tests pass."</p>
+    <pre class="output"><code> src/main/java/edu/sfsu/csc413/chess/Main.java            |   4 +-
+ src/main/java/edu/sfsu/csc413/chess/engine/Game.java     |   9 +
+ src/main/java/edu/sfsu/csc413/chess/view/SwingView.java  | 182 +++++++</code></pre>
+    <ol class="parts">
+        <li>Which file breaks a rule? <span class="reveal gold"><code>engine/Game.java</code>.</span></li>
+        <li class="reveal">What should the agent have done? <span class="reveal gold">Stopped, and explained why it thought <code>Game</code> had to change.</span></li>
+        <li class="reveal">Does "all tests pass" mean the window works? <span class="reveal gold">No: the tests don't open a window. Run it and look.</span></li>
+    </ol>
+    <aside class="notes">The diff's file list is the fastest review there is: you can check it before reading any code. In session 17 the generated window compiled and passed, and its white pieces were hard to see. Only running it showed that.</aside>
+</section>
+
+<!-- P7 -->
+<section class="slide">
+    <p class="kicker">P7 · Session 18 · Context</p>
+    <h2>A bug report on your engine</h2>
+    <blockquote>"I played <code>e2e4 d7d5 e4d5</code>, then pressed Undo. My pawn went back to e4, but the black pawn on d5 is gone."</blockquote>
+    <p><code>Board.undo</code> should put <code>moved</code> back on <code>from</code>, and <code>captured</code> back on <code>to</code>.</p>
+    <aside class="notes">A player sent this. White's pawn captured on d5, then undo lost the black pawn. Next slide: six things you might do about it. Put them in order, and find the one that doesn't belong.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">P7 · Session 18</p>
+    <h2>Put the debugging steps in order</h2>
+    <ul>
+        <li>A. Set a breakpoint in <code>Board.undo</code>; look at <code>move.captured()</code>.</li>
+        <li>B. Play <code>e2e4 d7d5 e4d5</code>, undo: it fails every time.</li>
+        <li>C. Change <code>undo</code> to always put a black pawn on <code>to</code>, and run again.</li>
+        <li>D. Guess: <code>undo</code> puts null on <code>to</code> instead of <code>move.captured()</code>.</li>
+        <li>E. Read the evidence: d5 is empty after undo; the history shows a capture.</li>
+        <li>F. Fix it, and add a test that undoes this capture.</li>
+    </ul>
+    <p class="reveal gold"><strong>B, E, D, A, F.</strong> C changes code on a hunch, and only fixes this one case.</p>
+    <aside class="notes">The five steps: reproduce, read the evidence, one guess, test the guess by looking, fix and keep a test. C skips testing the guess, and it would make every capture undo to a black pawn: a white rook captured by black would come back as a pawn.</aside>
+</section>
+
+<!-- P8 -->
+<section class="slide">
+    <p class="kicker">P8 · Session 19 · Context</p>
+    <h2>Choosing test cases for <code>Position.parse</code></h2>
+    <blockquote><code>Position.parse(String)</code> takes a file <code>a</code>–<code>h</code> and a rank <code>1</code>–<code>8</code>, like <code>"e4"</code>. Anything else throws <code>IllegalArgumentException</code>.</blockquote>
+    <ul>
+        <li><strong>Partitions:</strong> groups of inputs the specification treats the same way.</li>
+        <li><strong>Boundaries:</strong> where one group meets the next. Test both sides.</li>
+    </ul>
+    <aside class="notes">Your M0b method. You can't test every string, so you choose: one input from each partition, and the inputs on both sides of every boundary. Next slide asks you to choose them.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P8 · Session 19</p>
+    <h2>Which inputs would you test?</h2>
+    <table>
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Name the four partitions</td><td class="reveal">valid · file off the board · rank off the board · wrong length</td></tr>
+        <tr class="reveal"><td>Rank boundaries: which of <code>e0</code> <code>e1</code> <code>e5</code> <code>e8</code> <code>e9</code>?</td><td class="reveal"><code>e0</code> <code>e1</code> <code>e8</code> <code>e9</code></td></tr>
+        <tr class="reveal"><td>File boundaries: which of <code>a4</code> <code>d4</code> <code>h4</code> <code>i4</code>?</td><td class="reveal"><code>a4</code> <code>h4</code> <code>i4</code></td></tr>
+        <tr class="reveal"><td>Wrong length: give two</td><td class="reveal"><code>"e"</code> and <code>"e10"</code></td></tr>
+    </table>
+    <aside class="notes">e5 and d4 are valid, but they're in the middle of their group, so they test nothing a boundary doesn't. e10 is the one people miss: a parse that only reads two characters accepts it as e1.</aside>
+</section>
+
+<!-- P9 -->
+<section class="slide">
+    <p class="kicker">P9 · Sessions 19 and 21 · Context</p>
+    <h2>Where does an expected value come from?</h2>
+    <ul>
+        <li><strong>The rules, worked out by hand.</strong></li>
+        <li><strong>An oracle:</strong> an independent source, such as published perft counts.</li>
+        <li><strong>Not</strong> from running your own code: that only checks it does what it does today.</li>
+    </ul>
+    <aside class="notes">A test is only as good as its expected value. Next slide: four tests from engines like yours. For each, where did the number come from, and can you trust it?</aside>
+</section>
+
+<section class="slide wide small">
+    <p class="kicker">P9 · Sessions 19 and 21</p>
+    <h2>Can you trust this test?</h2>
+    <p class="muted">Choose: by hand from the rules · a published oracle · copied from the code's output · checks almost nothing</p>
+    <table>
+        <tr><th>Test</th><th>Answer</th></tr>
+        <tr><td><code>assertEquals(20, new Game().legalMoves().size())</code></td><td class="reveal"><strong>by hand</strong>: 16 pawn moves and 4 knight moves</td></tr>
+        <tr class="reveal"><td><code>assertEquals(8_902, Perft.count(new Game(), 3))</code></td><td class="reveal"><strong>published oracle</strong></td></tr>
+        <tr class="reveal"><td>Kiwipete at depth 3, expected value typed in from what your engine printed</td><td class="reveal"><strong>copied</strong>: a bug would be in the test too</td></tr>
+        <tr class="reveal"><td><code>assertFalse(game.legalMoves().isEmpty())</code></td><td class="reveal"><strong>checks almost nothing</strong></td></tr>
+    </table>
+    <aside class="notes">The third one is the trap. If your engine has no castling, it prints a smaller number, and copying it locks the bug into the test. The published number is 97,862. Always type the expected value from the source, never from your own output.</aside>
+</section>
+
+<!-- P10 -->
+<section class="slide">
+    <p class="kicker">P10 · Session 20 · Context</p>
+    <h2>What <code>Game</code> remembers</h2>
+    <ul>
+        <li><strong>Fields:</strong> <code>board</code>, <code>sideToMove</code>, <code>history</code> (every <code>Move</code> played).</li>
+        <li>A feature can use only the fields and its own parameters.</li>
+    </ul>
+    <p class="gold">If what it needs isn't there, the change is bigger than one method.</p>
+    <aside class="notes">Session 20's three questions: what must the feature know, what do the fields remember, what is the method given. Next slide: four M9-style features. Which can be built from what Game already remembers, and which need something new?</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P10 · Session 20</p>
+    <h2>Does <code>Game</code> already remember what this feature needs?</h2>
+    <p class="muted">Choose: already remembered · needs new state</p>
+    <table>
+        <tr><th>Feature</th><th>Answer</th></tr>
+        <tr><td>Highlight the last move in the view</td><td class="reveal"><strong>already remembered</strong>: the last entry of <code>history</code></td></tr>
+        <tr class="reveal"><td>Show the captured pieces beside the board</td><td class="reveal"><strong>already remembered</strong>: each move's <code>captured</code></td></tr>
+        <tr class="reveal"><td>A chess clock for each side</td><td class="reveal"><strong>needs new state</strong>: no field holds time</td></tr>
+        <tr class="reveal"><td>Offer a draw; the other player accepts or declines</td><td class="reveal"><strong>needs new state</strong>: a pending offer, and a new <code>PlayerAction</code></td></tr>
+    </table>
+    <aside class="notes">For the ones that need new state, the first step is a test of the new behaviour that fails, with all the old tests still green. Then the change. That's the order from session 20, and it's the order M8 followed.</aside>
+</section>
+
+<!-- P11 -->
+<section class="slide">
+    <p class="kicker">P11 · Session 21 · Context</p>
+    <h2>Perft from the start position</h2>
+    <table>
+        <tr><th>Depth</th><th>1</th><th>2</th><th>3</th><th>4</th></tr>
+        <tr><td>Positions</td><td>20</td><td>400</td><td>8,902</td><td>197,281</td></tr>
+    </table>
+    <p>perft(<em>d</em>) counts every sequence of exactly <em>d</em> moves. Kiwipete at depth 1 is 48.</p>
+    <aside class="notes">These are the published counts in your M8 test. Next slide: four questions about what they mean, each answered from the rules, without running anything.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P11 · Session 21</p>
+    <h2>Explain the counts</h2>
+    <table>
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Why is perft(1) 20?</td><td class="reveal">16 pawn moves (one or two squares) and 4 knight moves</td></tr>
+        <tr class="reveal"><td>Why is perft(2) exactly 20 × 20?</td><td class="reveal">No white first move can attack or block black, so black always has 20</td></tr>
+        <tr class="reveal"><td>Your Kiwipete depth 1 says 46. Which two moves are missing?</td><td class="reveal">the two <strong>castles</strong></td></tr>
+        <tr class="reveal"><td>The start position passes depth 4. Is castling right?</td><td class="reveal"><strong>Unknown</strong>: no castle is possible in four moves</td></tr>
+    </table>
+    <aside class="notes">The last one is why M8 uses three positions. A count from the start position can't test a rule it never reaches. And a right count is evidence, not proof.</aside>
+</section>
+
+<!-- P12 -->
+<section class="slide">
+    <p class="kicker">P12 · Session 21 · Context</p>
+    <h2>FEN: six fields</h2>
+    <pre class="fen"><code>rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1</code></pre>
+    <p>Pieces (rank 8 first; upper case white; a digit is empty squares) · side to move · castling rights · en passant square · two counters.</p>
+    <aside class="notes">The start position. Your M8 Fen.load reads all six fields. Next slide: a position two moves later.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P12 · Session 21</p>
+    <h2>Read this FEN</h2>
+    <pre class="fen"><code>rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2</code></pre>
+    <table>
+        <tr><th>Question</th><th>Answer</th></tr>
+        <tr><td>Whose move is it?</td><td class="reveal"><strong>White</strong> (<code>w</code>)</td></tr>
+        <tr class="reveal"><td>What does <code>2p5</code> say about rank 5?</td><td class="reveal">two empty, a <strong>black pawn on c5</strong>, five empty</td></tr>
+        <tr class="reveal"><td>What does <code>c6</code> mean? Which move was just played?</td><td class="reveal">the en passant square; black played <strong>c7–c5</strong></td></tr>
+        <tr class="reveal"><td>White's king moves next. The castling field becomes?</td><td class="reveal"><strong><code>kq</code></strong></td></tr>
+    </table>
+    <aside class="notes">This is 1. e4 c5. The castling field is a right, not a promise: K means the king and the h1 rook haven't moved, not that castling is legal right now.</aside>
+</section>
+
+<!-- P13 -->
+<section class="slide code">
+    <p class="kicker">P13 · Code, question 22's format · Context</p>
+    <h2>A view reads the model: printing the moves played</h2>
+    <pre><code>List&lt;Move&gt; history = game.history();   // a copy, oldest first
+history.get(0).toString();             // "e2e4"</code></pre>
+    <p>Chess writes a game in numbered pairs, white's move then black's:</p>
+    <pre class="output"><code>1. e2e4 e7e5 2. g1f3 b8c6 3. f1b5</code></pre>
+    <aside class="notes">A view's job: read the model, never change it. history() returns a copy, and each Move prints as its notation. The last pair can be half a pair, when white has just moved.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">P13 · Code, question 22's format</p>
+    <h2>Write <code>MoveList.format</code>, and two test rows</h2>
+    <ol class="parts">
+        <li><code>static String format(List&lt;Move&gt; history)</code> returns the moves in numbered pairs, separated by single spaces. An empty history gives <code>""</code>.</li>
+        <li>Two rows for a <code>@ParameterizedTest</code>: inputs and expected values, worked out from the specification.</li>
+    </ol>
+    <p class="muted">Five minutes, on paper.</p>
+    <aside class="notes">On the final you'd type this into a box. Think about the cases first: empty, one move, a full pair, and a half pair at the end.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">P13 · Answer</p>
+    <h2><code>MoveList.format</code></h2>
+    <div class="cols">
+        <pre><code>public final class MoveList {
+
+    static String format(List&lt;Move&gt; history) {
+        StringBuilder out = new StringBuilder();
+        for (int i = 0; i &lt; history.size(); i++) {
+            if (i % 2 == 0) {
+                if (i &gt; 0) {
+                    out.append(' ');
+                }
+                out.append(i / 2 + 1).append(". ");
+            } else {
+                out.append(' ');
+            }
+            out.append(history.get(i));
+        }
+        return out.toString();
+    }
+}</code></pre>
+        <ul>
+            <li>White's moves are at even indexes: they start a numbered pair.</li>
+            <li>It only reads the list. It never calls <code>play</code>.</li>
+        </ul>
+    </div>
+    <aside class="notes">Check your own answer for the two places people slip: the space between pairs, and the number, which is i over 2 plus 1, not i. Other correct versions exist; what matters is the output.</aside>
+</section>
+
+<section class="slide wide">
+    <p class="kicker">P13 · Answer</p>
+    <h2>Test rows, from the specification</h2>
+    <table>
+        <tr><th>Moves played</th><th>Expected</th><th>Case</th></tr>
+        <tr><td>none</td><td><code>""</code></td><td>empty</td></tr>
+        <tr><td><code>e2e4</code></td><td><code>"1. e2e4"</code></td><td>one move, half a pair</td></tr>
+        <tr><td><code>e2e4 e7e5</code></td><td><code>"1. e2e4 e7e5"</code></td><td>one full pair</td></tr>
+        <tr><td><code>e2e4 e7e5 g1f3</code></td><td><code>"1. e2e4 e7e5 2. g1f3"</code></td><td>a new pair starts</td></tr>
+    </table>
+    <aside class="notes">Any two of these rows answer the question; all four cover zero, one, and many, and the boundary where a new pair starts. The expected strings come from the specification, typed by hand.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 4 of 5</p>
+    <h1>The M8 clinic</h1>
+    <h2>When the count is wrong, divide</h2>
+    <aside class="notes">M8 is due tonight. If your perft test is red, this is how to find out why. If it's green, you'll help someone whose isn't.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 4 · The clinic</p>
+    <h2>A wrong total says something is broken, not where</h2>
+    <ol>
+        <li>Print the count <strong>under each first move</strong>.</li>
+        <li>Get the same list from a version you trust: Stockfish's <code>go perft</code>.</li>
+        <li>Play the first move whose count differs, and divide again.</li>
+        <li>Stop at one position whose move list is wrong.</li>
+    </ol>
+    <aside class="notes">This is in the M8 handout. Each step throws away every branch whose count already matches, so you go from millions of sequences to one position in a few steps. We'll do it on tic-tac-toe, where the trees are small enough to see.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · The clinic</p>
+    <h2>Session 21's tic-tac-toe, with <code>divide</code></h2>
+    <pre><code>/** Prints the count under each legal move, then the total. */
+void divide(int depth) {
+    long total = 0;
+    for (int square : legalMoves()) {
+        play(square);
+        long count = perft(depth - 1);
+        undo(square);
+        System.out.printf("%d: %,d%n", square, count);
+        total += count;
+    }
+    System.out.printf("total: %,d%n", total);
+}</code></pre>
+    <aside class="notes">The same choose, explore, unchoose as perft, but it prints each branch instead of only adding them up. We have two versions: a correct one that plays the part of Stockfish, and one with a single character wrong somewhere, which plays your engine.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · The clinic · <code>./slide 1</code></p>
+    <h2>The totals: correct against broken</h2>
+    <pre class="output"><code>  depth 1: 9          9
+  depth 2: 72         72
+  depth 3: 504        504
+  depth 4: 3,024      3,024
+  depth 5: 15,120     15,120
+  depth 6: 54,720     54,720
+  depth 7: 148,176    148,392     &lt;-- differs</code></pre>
+    <p class="reveal gold">Six depths pass. A right count is evidence, not proof.</p>
+    <aside class="notes">[Demo: in session 22's demo folder, ./slide 1.] Ask first: if depths 1 to 6 all match, is the broken version right? Session 21 said no, and here it is. Depth 7 finds it, but 216 extra sequences out of 148 thousand tells you nothing about where.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · The clinic · <code>./slide 2</code></p>
+    <h2>Divide at depth 7</h2>
+    <pre class="output"><code>  correct            broken
+  0: 16,344          0: 16,380           &lt;-- differs
+  1: 16,704          1: 16,704
+  2: 16,344          2: 16,380           &lt;-- differs
+  3: 16,704          3: 16,740           &lt;-- differs
+  4: 15,984          4: 16,020           &lt;-- differs
+  5: 16,704          5: 16,704
+  6: 16,344          6: 16,740           &lt;-- differs
+  7: 16,704          7: 16,380           &lt;-- differs
+  8: 16,344          8: 16,344
+  total: 148,176     total: 148,392      &lt;-- differs</code></pre>
+    <aside class="notes">[./slide 2.] Three branches already match, so we ignore them. Which one do we follow? Any that differs; take the first, square 0, play it, and divide at depth 6.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · The clinic · <code>./slide 3</code></p>
+    <h2>Divide again, one level down each time</h2>
+    <pre class="output"><code>  depth 7 after []: first move that differs is 0
+  depth 6 after [0]: first move that differs is 2
+  depth 5 after [0 2]: first move that differs is 3
+  depth 4 after [0 2 3]: first move that differs is 4
+  depth 3 after [0 2 3 4]: first move that differs is 7
+  depth 2 after [0 2 3 4 7]: first move that differs is 6</code></pre>
+    <p class="reveal">Six divides, and one position is left.</p>
+    <aside class="notes">[./slide 3.] The script just repeats what we did by hand: play the first move that differs, divide one level lower. On your engine, you'd load the position after that move as a FEN and ask Stockfish again.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · The clinic · <code>./slide 4</code></p>
+    <h2>The last position: what's wrong?</h2>
+    <div class="cols halves">
+        <pre class="output"><code>  X . O
+  X O .
+  O X .</code></pre>
+        <pre class="output"><code>  correct      broken
+  total: 0     1: 1
+               5: 1
+               8: 1
+               total: 3</code></pre>
+    </div>
+    <p class="reveal">O has won on 2, 4, 6. The broken version keeps playing.</p>
+    <p class="reveal gold">Which method decides that the game is over?</p>
+    <aside class="notes">[./slide 4.] Ask: who has won? Give it a moment; it's the diagonal from top right to bottom left. The correct version has no moves left. The broken one offers three, so it doesn't see the win.</aside>
+</section>
+
+<section class="slide code">
+    <p class="kicker">Part 4 · The clinic</p>
+    <h2>The bug: one character in <code>isWon</code>'s table</h2>
+    <pre><code>private static final int[][] LINES = {
+    {0, 1, 2}, {3, 4, 5}, {6, 7, 8},   // rows
+    {0, 3, 6}, {1, 4, 7}, {2, 5, 8},   // columns
+    {0, 4, 8}, {2, 4, 7},              // diagonals
+};</code></pre>
+    <p class="reveal gold"><code>7</code> should be <code>6</code>. Divide turned 216 extra sequences into one board you can check by eye.</p>
+    <aside class="notes">Nobody finds this by reading the code; it looks right at a glance. The count found that something was wrong, and divide found where. On your engine, the last position is the bug report: a FEN, and the move that's missing or extra.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 4 · Your turn, 12 minutes</p>
+    <h2>Run your perft test</h2>
+    <ul>
+        <li><strong>Green on all three?</strong> Help a neighbour whose test is red.</li>
+        <li><strong>Red?</strong> Divide: for each legal move, play, count one depth lower, undo.</li>
+        <li>Compare with Stockfish's numbers for the same FEN and depth. Ask me for them.</li>
+        <li>Stop at one position: write down its FEN and the missing or extra move.</li>
+    </ul>
+    <aside class="notes">I'll walk the room. Write what you find in m8-submission.md either way, and in DECISIONS.md if it changed a design decision. That position and its FEN are what you hand your agent, or fix yourself.</aside>
+</section>
+
+<section class="slide section">
+    <p class="kicker">Part 5 of 5</p>
+    <h1>Wednesday: demo day</h1>
+    <aside class="notes">Last part: how Wednesday runs, so every group is ready.</aside>
+</section>
+
+<section class="slide">
+    <p class="kicker">Part 5 · Demo day</p>
+    <h2>Five minutes per group, a hard stop</h2>
+    <ol>
+        <li><strong>Demo, three minutes.</strong> Running on one laptop before your turn. Show the base goal, and run your check live.</li>
+        <li><strong>Defense, two minutes.</strong> One question each, about the part you own or its <code>DECISIONS.md</code> entry. From the code, no agent.</li>
+    </ol>
+    <p class="muted">The order is on the week 16 page.</p>
+    <aside class="notes">Have the program open and the tests ready to run before the group ahead of you finishes. If you can't be here Wednesday for a documented reason, tell me today.</aside>
+</section>
+
+<section class="slide">
+    <h2>Before you go</h2>
+    <ul>
+        <li><strong>Tonight, 11:59 PM:</strong> M8, tagged, with <code>m8-submission.md</code>.</li>
+        <li><strong>Wednesday:</strong> demo day. Check the order on the week 16 page.</li>
+        <li><strong>Mon Dec 14, 8:00 AM:</strong> the final, Thornton 210. Bring your computer and charger.</li>
+    </ul>
+    <aside class="notes">Questions about the final or M8, ask now or after class. The session 22 notes have every practice problem with its answer.</aside>
+</section>
+
+<section class="slide section">
+    <h1>Next: Wednesday Dec 9</h1>
+    <h2>Demo day and defenses</h2>
+    <aside class="notes">M8 is due tonight at 11:59 PM.</aside>
+</section>
+
+</div>
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as caller
+    participant G as Game
+    participant B as Board
+    C->>G: undoLastMove()
+    activate G
+    alt history is empty
+        G-->>C: return Optional.empty()
+    else else
+        G->>G: move = history.remove(last)
+        G->>B: undo(move)
+        G->>G: sideToMove = sideToMove.opposite()
+        G-->>C: return Optional.of(move)
+    end
+    deactivate G
