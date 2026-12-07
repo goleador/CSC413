@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 16 — Review for the final, and demo day | CSC 413</title>
+    <link href="../assets/course.css" rel="stylesheet"/>
+</head>
+<body>
+<header>
+    <div class="container header-content">
+        <div class="logo">
+            <img src="../assets/profile.jpeg" alt="Instructor Profile" class="instructor-profile">
+            <h1>CSC <span>413</span>: Software Development</h1>
+        </div>
+        <button class="mobile-menu-btn">☰</button>
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="../index.html">Course home</a></li>
+                <li><a href="../index.html#overview">Overview</a></li>
+                <li><a href="../index.html#calendar">Calendar</a></li>
+                <li><a href="../index.html#tools">Tools</a></li>
+                <li><a href="../index.html#resources">Resources</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <p class="week-kicker">Week 16 · December 7 – 11</p>
+        <h2>Review for the final, and demo day</h2>
+        <p>On Monday we practise for the final on your own engine, then run divide on your perft test before
+            M8 is due that night. On Wednesday every M9 group demos and defends its work.</p>
+        <p class="semester-display">Due: <strong>M8 — Monday, December 7, 11:59 PM</strong> ·
+            <strong>M9 — Monday, December 14, 11:59 PM</strong></p>
+    </div>
+</section>
+<main class="main-content container">
+    <section id="topics" class="card">
+        <div class="section-header">
+            <h3><span class="emoji-icon">📋</span>Topics covered</h3>
+            <div class="theme-toggle">
+                <span>🌞</span>
+                <label class="switch"><input type="checkbox" id="theme-switch"><span class="slider round"></span></label>
+                <span>🌙</span>
+            </div>
+        </div>
+        <div class="callout"><strong>Monday: bring your laptop</strong> with your engine open and your perft test
+            running. In the clinic you divide your own red count.</div>
+        <h4>Monday — Review for the final, and the M8 clinic</h4>
+        <ul>
+            <li>The final: format, points, what it covers, how to study.</li>
+            <li>The topics from sessions 3 to 21.</li>
+            <li>Thirteen practice problems on the engine, each answer right after its question.</li>
+            <li>M8 clinic: when a perft count is wrong, divide.</li>
+        </ul>
+        <h4>Wednesday — Demo day and defenses</h4>
+        <ul>
+            <li>Five minutes per group, a hard stop: a three-minute demo, then a two-minute defense.</li>
+            <li>Have your engine running on one laptop before your turn, and run your check live.</li>
+            <li>Each member answers one short question about the part they own, from the code, with no agent.</li>
+        </ul>
+    </section>
+
+    <section id="sessions" class="card">
+        <h3><span class="emoji-icon">🎓</span>Sessions</h3>
+        <h4>Monday, December 7 — Review for the final, and the M8 clinic</h4>
+        <ul class="resource-list">
+            <li><a href="../lectures/session-22-final-review/slides.html">Session 22 slides</a></li>
+            <li><a href="../guide.html?d=lectures/session-22-final-review/notes">Session 22 notes</a> — the final,
+                the topic list, practice problems with answers, the divide procedure, and demo day</li>
+            <li><a href="../lectures/session-22-final-review/demo/TicTacToe.java" download>TicTacToe.java</a> — session 21's tic-tac-toe with <code>divide</code></li>
+        </ul>
+        <h4>Wednesday, December 9 — Demo day and defenses</h4>
+        <p>The order of groups will be posted here before Wednesday.</p>
+    </section>
+
+    <section id="final" class="card">
+        <h3><span class="emoji-icon">📝</span>Final exam</h3>
+        <p><strong>Monday, December 14, 8:00–10:00 AM, Thornton 210.</strong> A Canvas quiz, like the midterm,
+            on your own computer. Closed resource. Bring your computer and its charger, and sit in the front rows.</p>
+        <p>Cumulative, sessions 3 to 21, with about 60% on material after the midterm. Twenty short questions
+            (60 points) and two small classes to write (20 points each).
+            Study with the <a href="../guide.html?d=lectures/session-22-final-review/notes">session 22 notes</a>
+            and the <a href="../guide.html?d=lectures/session-13-midterm-review/study-guide">midterm study guide</a>.</p>
+    </section>
+
+    <section id="milestones" class="card">
+        <h3><span class="emoji-icon">♜</span>Milestones</h3>
+        <p><strong>M8 — special moves, proved by perft. Due Monday, December 7 at 11:59 PM.</strong>
+            <a href="../guide.html?d=assignments/m8-special-moves/handout">M8 handout</a></p>
+        <p><strong>M9 — your engine, your idea.</strong> Demo day and defenses Wednesday, December 9;
+            due Monday, December 14 at 11:59 PM.
+            <a href="../guide.html?d=assignments/m9-your-idea/handout">M9 handout</a></p>
+    </section>
+
+    <nav class="week-nav">
+        <a href="week-15.html">← Week 15</a>
+        <a href="../index.html#calendar">Course home</a>
+    </nav>
+</main>
+
+<footer>
+    <div class="container">
+        <p>CSC 413 — Software Development · San Francisco State University</p>
+        <p>&copy; <span id="current-year">2026</span> Rodrigo Oliveira</p>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+    });
+
+    // Footer year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // Theme toggle, remembered across visits
+    const themeSwitch = document.getElementById('theme-switch');
+    const body = document.body;
+    if (localStorage.getItem('theme') === 'dark') {
+        body.classList.add('dark-theme');
+        themeSwitch.checked = true;
+    }
+    themeSwitch.addEventListener('change', function () {
+        body.classList.toggle('dark-theme', this.checked);
+        localStorage.setItem('theme', this.checked ? 'dark' : 'light');
+    });
+
+    // Profile image hover
+    const profileImg = document.querySelector('.instructor-profile');
+    profileImg.addEventListener('mouseover', () => {
+        profileImg.style.boxShadow = '0 0 15px var(--sfsu-gold)';
+    });
+    profileImg.addEventListener('mouseout', () => {
+        profileImg.style.boxShadow = '0 2px 4px rgba(0,0,0,0.2)';
+    });
+</script>
+</body>
+</html>
