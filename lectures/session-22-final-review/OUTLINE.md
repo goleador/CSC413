@@ -1,6 +1,6 @@
 # Session 22 — Review for the final, and the M8 clinic · outline (revision 2, Dec 6)
 
-**Monday December 7 · 75 min · in person · Objectives: all (review) · M8 due tonight, 11:59 PM · M9 demo day Wednesday**
+**Monday December 7 · 75 min · in person · Objectives: all (review) · M8 due Wednesday Dec 9, 11:59 PM (extended) · M9 demo day Wednesday**
 
 ## Week 16 at a glance
 

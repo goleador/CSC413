@@ -6,7 +6,7 @@
 
 San Francisco State University
 
-> No new material today. We get ready for three things: M8 tonight, demo day on Wednesday, and the final next Monday. The final shows you small examples you haven't seen, and asks you to name the idea and say why it fits, so that's what we practise.
+> No new material today. We get ready for three things: M8, now due Wednesday night, demo day on Wednesday, and the final next Monday. The final shows you small examples you haven't seen, and asks you to name the idea and say why it fits, so that's what we practise.
 
 ---
 
@@ -24,8 +24,8 @@ San Francisco State University
 ## Three deadlines
 | When | What |
 |---|---|
-| **Tonight, 11:59 PM** | M8 is due |
 | **Wednesday, in class** | M9 demo day and defenses |
+| **Wednesday, 11:59 PM** | M8 is due (extended) |
 | **Mon Dec 14, 8:00–10:00 AM** | The final exam |
 | **Mon Dec 14, 11:59 PM** | M9 is due |
 
@@ -711,7 +711,7 @@ public final class MoveList {
 
 ## When the count is wrong, divide
 
-> M8 is due tonight. If your perft test is red, this is how to find out why. If it's green, you'll help someone whose isn't.
+> M8 is due Wednesday night. If your perft test is red, this is how to find out why. If it's green, you'll help someone whose isn't.
 
 ---
 
@@ -888,8 +888,8 @@ The order is on the week 16 page.
 ---
 
 ## Before you go
-- **Tonight, 11:59 PM:** M8, tagged, with `m8-submission.md`.
 - **Wednesday:** demo day. Check the order on the week 16 page.
+- **Wednesday, 11:59 PM:** M8, tagged, with `m8-submission.md`.
 - **Mon Dec 14, 8:00 AM:** the final, Thornton 210. Bring your computer and charger.
 
 > Questions about the final or M8, ask now or after class. The session 22 notes have every practice problem with its answer.
@@ -900,4 +900,4 @@ The order is on the week 16 page.
 
 ## Demo day and defenses
 
-> M8 is due tonight at 11:59 PM.
+> M8 is due Wednesday at 11:59 PM.

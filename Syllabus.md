@@ -125,6 +125,8 @@ Class time combines short lectures, live coding, in-class design exercises, and 
 
 > **Revision, December 1.** The last milestones are renumbered M8 and M9. **M8** (castling and en passant, proved by perft, with FEN loading and a decision record) opened Monday November 30 and is due Monday December 7. **M9** is your own extension: pitch due Thursday December 3, in groups of 2–4 with one shared repository; demo day and the individual defense Wednesday December 9 (five minutes per group); final submission Monday December 14. Your lowest milestone among M0–M8 is dropped, and M9's stretch goal earns extra credit (see Grading).
 
+> **Revision, December 7.** M8 is extended to Wednesday December 9, 11:59 PM.
+
 > **Revision, December 2.** The final exam's format is to be announced. Bring your computer with its charger, and a pencil and an eraser. If we use computers, everyone sits in the front rows, so I can walk round the room.
 
 | Wk | Week of | Topic | Project milestone | Notes |
@@ -143,8 +145,8 @@ Class time combines short lectures, live coding, in-class design exercises, and 
 | 12 | Nov 9 | Debugging with IntelliJ; stack traces; logging; reading code | **M7 — Swing and another view, generated with AI** (opens Mon, due Mon Nov 16) | **Veterans Day Wed Nov 11 — no class; only Mon Nov 9 meets** |
 | 13 | Nov 16 | Unit testing with JUnit; test design; edge cases; regression (Mon cancelled; Wed Nov 18 on Zoom) | M7 due Mon Nov 16 | Withdrawal deadline (serious/compelling) Nov 16 |
 | 14 | Nov 23 | *Thanksgiving recess — no class* | *(buffer)* | **Full week off — no Mon Nov 23 or Wed Nov 25 session** |
-| 15 | Nov 30 | Mon: software maintenance; changing code safely; castling and en passant · Wed: start your perft test; M9 groups and pitches | **M8 — special moves, proved by perft** (opens Mon, due Mon Dec 7) · M9 pitch due Thu Dec 3 | Special moves that depend on *history*, not just the board |
-| 16 | Dec 7 | Mon: review for the final; M8 retrospective · Wed: **demo day and defenses** | M8 due Mon Dec 7 · **M9 demo and defense Wed Dec 9** | **Last day of classes Fri Dec 11** |
+| 15 | Nov 30 | Mon: software maintenance; changing code safely; castling and en passant · Wed: start your perft test; M9 groups and pitches | **M8 — special moves, proved by perft** (opens Mon, due Wed Dec 9, extended) · M9 pitch due Thu Dec 3 | Special moves that depend on *history*, not just the board |
+| 16 | Dec 7 | Mon: review for the final; M8 retrospective · Wed: **demo day and defenses** | M8 due **Wed Dec 9** (extended) · **M9 demo and defense Wed Dec 9** | **Last day of classes Fri Dec 11** |
 | 17 | Dec 14 | **Final exam — Mon, Dec 14, 8:00–10:00 AM** (format to be announced) | **M9 due Mon Dec 14, 11:59 PM** | Per SFSU final-exam schedule (MW 8:00 AM → Mon Dec 14, Thornton 210) |
 
 ---

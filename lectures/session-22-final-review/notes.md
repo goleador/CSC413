@@ -4,7 +4,7 @@ Today has no new concept. It gets you ready for three deadlines:
 
 | When | What |
 |---|---|
-| **Tonight, Mon Dec 7, 11:59 PM** | M8 is due |
+| **Wed Dec 9, 11:59 PM** | M8 is due (extended from tonight) |
 | **Wed Dec 9, in class** | M9 demo day and defenses |
 | **Mon Dec 14, 8:00–10:00 AM** | The final exam |
 | **Mon Dec 14, 11:59 PM** | M9 is due |

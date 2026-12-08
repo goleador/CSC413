@@ -4,7 +4,7 @@
 **Milestone:** M8 · Week 15
 **Objectives advanced:** 7 (test, debug, and maintain a medium-sized system), 8 (use professional tools)
 **Assigned:** Monday, November 30
-**Due:** Monday, December 7, 11:59 PM
+**Due:** Wednesday, December 9, 11:59 PM (extended from Monday, December 7)
 
 ---
 
