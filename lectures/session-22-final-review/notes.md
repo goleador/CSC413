@@ -39,13 +39,11 @@ built the same way as the midterm, taken on your own computer.
 
 | Questions | Format | Points |
 |---|---|---|
-| 1–20 | Short questions. Most are dropdowns: choose the relationship, the pattern, the role, the test case. A few take two or three sentences. | 3 each, 60 |
-| 21 | Write a small class, from material before the midterm | 20 |
-| 22 | Write a small class, from material after the midterm | 20 |
+| 1–8 | Material before the midterm. Dropdowns and matching, at most four parts each. | 5 each, 40 |
+| 9–20 | Material after the midterm. Dropdowns and matching, at most four parts each. | 5 each, 60 |
 
-Budget about 60 minutes for 1 to 20 and 50 for the two code questions,
-which leaves 10 to check. As on the midterm, the Tab key leaves the answer
-box, so indent with spaces or not at all. Indentation isn't graded.
+*Revised Dec 13:* there are no code questions to write. The UML question
+gives you a reference, so you don't need to remember the arrows.
 
 **What it covers.** Everything from session 3 to session 21. About 60% of
 the points are on material after the midterm (sessions 14 to 21), and
@@ -454,7 +452,7 @@ rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2
 
 ## 5. Practice: code
 
-### P13. Printing the moves played (question 22's format)
+### P13. Printing the moves played (code practice)
 
 A view reads the model and never changes it. `game.history()` returns a
 copy of the moves, oldest first, and each `Move` prints as its notation:

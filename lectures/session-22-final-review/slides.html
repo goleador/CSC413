@@ -67,12 +67,11 @@
     <h2>What it looks like</h2>
     <table>
         <tr><th>Questions</th><th>Format</th><th>Points</th></tr>
-        <tr><td>1–20</td><td>Short questions, mostly dropdowns; a few take two or three sentences</td><td>3 each, 60</td></tr>
-        <tr><td>21</td><td>Write a small class: material before the midterm</td><td>20</td></tr>
-        <tr><td>22</td><td>Write a small class: material after the midterm</td><td>20</td></tr>
+        <tr><td>1–8</td><td>Before the midterm: dropdowns and matching</td><td>5 each, 40</td></tr>
+        <tr><td>9–20</td><td>After the midterm: dropdowns and matching</td><td>5 each, 60</td></tr>
     </table>
-    <p>Budget about <strong>60 minutes</strong> for 1–20 and <strong>50</strong> for the code, leaving 10 to check.</p>
-    <aside class="notes">The dropdowns are the same kind as the midterm: choose the relationship, the pattern, the role, the test case. The Tab key leaves the answer box, so indent with spaces or not at all; indentation isn't graded.</aside>
+    <p>At most four parts per question. No code to write.</p>
+    <aside class="notes">The dropdowns are the same kind as the midterm: choose the relationship, the pattern, the role, the test case. The UML question gives you a reference, so you don't need to remember the arrows.</aside>
 </section>
 
 <section class="slide">
@@ -103,7 +102,7 @@
         <li><strong>Refactoring</strong> and <strong>information hiding</strong></li>
     </ul>
     <p class="muted">The midterm study guide covers these in full.</p>
-    <aside class="notes">This is the 40%. The midterm study guide has practice for every line here, and question 21 is drawn from the same kind of class as the midterm's coding question.</aside>
+    <aside class="notes">This is the 40%. The midterm study guide has practice for every line here, and eight of the twenty questions come from it.</aside>
 </section>
 
 <section class="slide wide small">
@@ -624,7 +623,7 @@ If you think a file under "Don't" has to change, stop and explain why.</code></p
 
 <!-- P13 -->
 <section class="slide code">
-    <p class="kicker">P13 · Code, question 22's format · Context</p>
+    <p class="kicker">P13 · Code practice · Context</p>
     <h2>A view reads the model: printing the moves played</h2>
     <pre><code>List&lt;Move&gt; history = game.history();   // a copy, oldest first
 history.get(0).toString();             // "e2e4"</code></pre>
@@ -634,7 +633,7 @@ history.get(0).toString();             // "e2e4"</code></pre>
 </section>
 
 <section class="slide code">
-    <p class="kicker">P13 · Code, question 22's format</p>
+    <p class="kicker">P13 · Code practice</p>
     <h2>Write <code>MoveList.format</code>, and two test rows</h2>
     <ol class="parts">
         <li><code>static String format(List&lt;Move&gt; history)</code> returns the moves in numbered pairs, separated by single spaces. An empty history gives <code>""</code>.</li>

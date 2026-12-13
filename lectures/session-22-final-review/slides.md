@@ -60,13 +60,12 @@ San Francisco State University
 ## What it looks like
 | Questions | Format | Points |
 |---|---|---|
-| 1–20 | Short questions, mostly dropdowns; a few take two or three sentences | 3 each, 60 |
-| 21 | Write a small class: material before the midterm | 20 |
-| 22 | Write a small class: material after the midterm | 20 |
+| 1–8 | Before the midterm: dropdowns and matching | 5 each, 40 |
+| 9–20 | After the midterm: dropdowns and matching | 5 each, 60 |
 
-Budget about **60 minutes** for 1–20 and **50** for the code, leaving 10 to check.
+At most four parts per question. No code to write.
 
-> The dropdowns are the same kind as the midterm: choose the relationship, the pattern, the role, the test case. The Tab key leaves the answer box, so indent with spaces or not at all; indentation isn't graded.
+> The dropdowns are the same kind as the midterm: choose the relationship, the pattern, the role, the test case. The UML question gives you a reference, so you don't need to remember the arrows.
 
 ---
 
@@ -101,7 +100,7 @@ Budget about **60 minutes** for 1–20 and **50** for the code, leaving 10 to ch
 
 The midterm study guide covers these in full.
 
-> This is the 40%. The midterm study guide has practice for every line here, and question 21 is drawn from the same kind of class as the midterm's coding question.
+> This is the 40%. The midterm study guide has practice for every line here, and eight of the twenty questions come from it.
 
 ---
 
@@ -629,7 +628,7 @@ rnbqkbnr/pp1ppppp/8/2p5/4P3/8/PPPP1PPP/RNBQKBNR w KQkq c6 0 2
 
 ---
 
-**P13 · Code, question 22's format · Context**
+**P13 · Code practice · Context**
 
 ## A view reads the model: printing the moves played
 
@@ -648,7 +647,7 @@ Chess writes a game in numbered pairs, white's move then black's:
 
 ---
 
-**P13 · Code, question 22's format**
+**P13 · Code practice**
 
 ## Write `MoveList.format`, and two test rows
 - `static String format(List history)` returns the moves in numbered pairs, separated by single spaces. An empty history gives `""`.
